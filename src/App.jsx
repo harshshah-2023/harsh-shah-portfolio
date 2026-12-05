@@ -39,7 +39,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/behind-the-build" element={<BehindTheBuild />} />
             <Route path="/behind-the-build/:slug" element={<BuildStory />} />
-            {/* The resume is now a download on About; keep old /resume links working. */}
+            {/* The resume is no longer published; keep old /resume links working. */}
             <Route path="/resume" element={<Navigate to="/about" replace />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />

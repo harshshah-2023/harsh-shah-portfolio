@@ -17,7 +17,7 @@ export default function Footer() {
           </h2>
 
           <p className="mt-4 text-sm text-mist-400 max-w-measure-sm mx-auto sm:mx-0">
-            Software Product Engineer • Full-Stack • DevOps
+            Agentic AI Engineer • Python • Full-Stack
             <br />
             Building scalable systems &amp; intelligent AI-powered products.
           </p>

@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import {
   CONTACT_EMAIL,
@@ -103,12 +102,7 @@ export default function ContactUs() {
 
       <div className="relative max-w-7xl mx-auto grid gap-16 md:grid-cols-2 items-start">
         {/* LEFT INFO PANEL */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center md:text-left px-2"
-        >
+        <div className="text-center md:text-left px-2 animate-riseIn">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
             Let&rsquo;s <span className="text-accent-500">Connect.</span>
           </h1>
@@ -133,16 +127,13 @@ export default function ContactUs() {
             <Social label="LinkedIn" icon={<FaLinkedin />} link="https://www.linkedin.com/in/harsh-shah-9848hs" />
             <Social label="Email" icon={<FaEnvelope />} link={`mailto:${CONTACT_EMAIL}`} />
           </div>
-        </motion.div>
+        </div>
 
         {/* FORM PANEL */}
-        <motion.form
+        <form
           onSubmit={handleSubmit}
           noValidate
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          className="surface rounded-2xl bg-white/[0.04] backdrop-blur-xl p-6 sm:p-8 shadow-e4 max-w-lg w-full mx-auto"
+          className="animate-riseIn surface rounded-2xl bg-white/[0.04] backdrop-blur-xl p-6 sm:p-8 shadow-e4 max-w-lg w-full mx-auto"
         >
           <h2 className="text-2xl sm:text-3xl font-semibold">Send Message</h2>
           <p className="text-mist-500 text-sm mt-2 mb-8">I usually reply within a few hours.</p>
@@ -189,14 +180,10 @@ export default function ContactUs() {
           </button>
 
           <div aria-live="polite" role="status">
-            <AnimatePresence>
-              {status.msg && (
-                <motion.div
+            {status.msg && (
+                <div
                   key={status.msg}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  className={`mt-6 p-4 rounded-lg border text-sm flex items-start gap-2 ${
+                  className={`animate-riseIn mt-6 p-4 rounded-lg border text-sm flex items-start gap-2 ${
                     status.state === "success"
                       ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-200"
                       : "bg-red-500/10 border-red-500/25 text-red-200"
@@ -219,11 +206,10 @@ export default function ContactUs() {
                       </>
                     )}
                   </span>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
           </div>
-        </motion.form>
+        </form>
       </div>
     </section>
   );

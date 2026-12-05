@@ -47,7 +47,7 @@ export default function Blog() {
     title: "Blog — Harsh Shah",
     description: DESCRIPTION,
     canonical: `${siteUrl}/blog`,
-    image: `${siteUrl}/ProfilePic.webp`,
+    image: `${siteUrl}/og-image.jpg`,
   });
 
   const updateParam = (key, value) => {

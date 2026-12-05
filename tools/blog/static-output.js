@@ -20,7 +20,7 @@ const SITE_NAME = "Harsh Shah";
 const BLOG_TITLE = "Blog — Harsh Shah";
 const BLOG_DESCRIPTION =
   "Long-form notes on AI engineering, system design and building software products end to end.";
-const DEFAULT_IMAGE = "/ProfilePic.webp";
+const DEFAULT_IMAGE = "/og-image.jpg";
 const STATIC_ROUTES = ["/", "/projects", "/about", "/behind-the-build", "/contact", "/blog"];
 
 const escapeHtml = (value) =>

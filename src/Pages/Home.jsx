@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import QuoteSeaction from "../Components/QuoteSeaction";
 import DevOpsWebDevShowcase from "../Components/DevOpsWebDevShowcase";
-import heroMain from "../assets/heroMain-1400.webp";
-import heroMainSmall from "../assets/heroMain-800.webp";
+// Served from public/img (stable URLs) so index.html can preload them before
+// the bundle runs. Rename the files (e.g. -v2) when the artwork changes, since
+// /img/* is cached as immutable.
+const heroMain = "/img/heroMain-1400.webp";
+const heroMainSmall = "/img/heroMain-800.webp";
 
 const Home = () => {
   return (
@@ -19,7 +22,7 @@ const Home = () => {
           </h1>
 
           <p className="mt-6 text-2xl md:text-3xl font-light text-mist-200">
-            Software Product Engineer
+            Agentic AI Engineer
           </p>
 
           <p className="mt-6 max-w-measure-sm mx-auto lg:mx-0 text-lg font-light text-mist-400">
@@ -53,7 +56,7 @@ const Home = () => {
             width={1400}
             height={1120}
             loading="eager"
-            fetchPriority="high"
+            fetchpriority="high"
             decoding="async"
             className="w-[95%] max-w-[900px] h-auto rounded-2xl ring-1 ring-white/[0.08]
                        shadow-e4 transition duration-500 ease-soft hover:-translate-y-1"

@@ -33,7 +33,7 @@ export default function ProjectThumb({ project, className = "", hero = false }) 
       src={source}
       alt={project.title}
       loading={hero ? "eager" : "lazy"}
-      fetchPriority={hero ? "high" : "low"}
+      fetchpriority={hero ? "high" : "low"}
       decoding="async"
       onError={() => setFailed(true)}
       className={`w-full h-full object-cover ${className}`}

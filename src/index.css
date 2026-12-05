@@ -675,3 +675,65 @@ a {
 :root[data-theme="light"] .article-body .hljs-deletion {
   color: #82071e;
 }
+
+/* ============================================================
+   HOME — DISCIPLINES LOOP DIAGRAM
+   A signal travels round the circuit (dash offset = circumference,
+   2πr for r=70); each station flashes as it passes.
+============================================================ */
+.disc-flow {
+  animation: disc-flow linear infinite;
+}
+@keyframes disc-flow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -440; }
+}
+
+.disc-node {
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: disc-node ease-out infinite;
+}
+@keyframes disc-node {
+  0% { opacity: 1; transform: scale(1.45); }
+  18% { opacity: 0.35; transform: scale(1); }
+  100% { opacity: 0.35; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc-node { animation: none; opacity: 0.9; }
+}
+
+/* ============================================================
+   ABOUT — "WHAT I DO" ARTIFACTS
+   Hidden only once JS has armed them (data-state="armed"), so
+   prerendered output shows the finished state; they play once
+   when the grid scrolls into view (data-state="on").
+============================================================ */
+.wid[data-state="armed"] :is(.wid-line, .wid-cell, .wid-pop, .wid-slide, .wid-fade) { opacity: 0; }
+.wid[data-state="armed"] .wid-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+.wid[data-state="on"] .wid-line  { animation: wid-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+.wid[data-state="on"] .wid-cell  { animation: wid-cell 0.4s ease-out var(--d, 0ms) both; }
+.wid[data-state="on"] .wid-slide { animation: wid-slide 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+.wid[data-state="on"] .wid-pop   { animation: wid-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+.wid[data-state="on"] .wid-fade  { animation: wid-fade 1s ease-out 0.6s both; }
+.wid[data-state="on"] .wid-draw  { stroke-dasharray: 1; animation: wid-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
+
+.wid-caret { animation: wid-blink 1s steps(1) infinite; }
+.wid-pulse { animation: wid-pulse 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+@keyframes wid-rise  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes wid-slide { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.wid-cell { opacity: var(--o, 1); }
+@keyframes wid-cell  { from { opacity: 0; transform: scale(0.4); } to { opacity: var(--o, 1); transform: none; } }
+@keyframes wid-fade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wid-draw  { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wid-blink { 50% { opacity: 0; } }
+@keyframes wid-pulse { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 4rem); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wid-caret, .wid-pulse { animation: none; }
+  .wid-pulse { display: none; }
+}

@@ -62,7 +62,7 @@ export default {
       ============================================================ */
       fontFamily: {
         sans: [
-          "Inter", "ui-sans-serif", "system-ui", "-apple-system",
+          '"Inter Variable"', "Inter", "ui-sans-serif", "system-ui", "-apple-system",
           "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif",
         ],
         // Long-form article body (blog). A text serif reads more easily
@@ -70,10 +70,10 @@ export default {
         // Quoted inside the string: an unquoted family name containing a
         // bare number ("Source Serif 4") is invalid CSS and gets dropped.
         reading: [
-          '"Source Serif 4"', "Iowan Old Style", "Charter", "Georgia", "serif",
+          '"Source Serif 4 Variable"', '"Source Serif 4"', "Iowan Old Style", "Charter", "Georgia", "serif",
         ],
         mono: [
-          "JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace",
+          '"JetBrains Mono Variable"', "JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace",
         ],
       },
       fontSize: {

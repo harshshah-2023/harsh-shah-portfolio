@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { siteUrl } from "./posts";
 
 /**
  * Per-page <head> metadata for client-side navigation.
@@ -10,12 +11,13 @@ import { useEffect } from "react";
  */
 
 const DEFAULTS = {
-  title: "Harsh Shah — Software Product Engineer",
+  title: "Harsh Shah — Agentic AI Engineer",
   description:
-    "Harsh Shah — Software Product Engineer building products end to end, from PRD and system architecture through design, implementation and release.",
-  ogTitle: "Harsh Shah — Software Product Engineer",
-  ogDescription: "Building products end to end: PRD, system architecture, design and implementation.",
-  ogImage: "/ProfilePic.webp",
+    "Harsh Shah — Agentic AI Engineer building Python agents that plan, call tools and check their own work, plus the full-stack and cloud engineering that keeps them running in production.",
+  ogTitle: "Harsh Shah — Agentic AI Engineer",
+  ogDescription: "Python agents that plan, call tools and check their own work, built to hold up in production.",
+  // Absolute, as in index.html: crawlers ignore relative image URLs.
+  ogImage: `${siteUrl}/og-image.jpg`,
   ogType: "website",
 };
 
@@ -108,6 +110,7 @@ export default function useDocumentMeta(page) {
         ogDescription: DEFAULTS.ogDescription,
         ogImage: DEFAULTS.ogImage,
         ogType: DEFAULTS.ogType,
+        twitterImage: DEFAULTS.ogImage,
       });
   }, [key]);
 }

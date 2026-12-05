@@ -1,6 +1,6 @@
 # Harsh Shah – Portfolio Website 🚀
 
-Personal portfolio website showcasing my work as a **Software Product Engineer**.
+Personal portfolio website showcasing my work as an **Agentic AI Engineer**.
 The site highlights my projects, technical expertise, and experience building **scalable, real-time, and production-ready systems**.
 
 ---
@@ -45,7 +45,9 @@ The site highlights my projects, technical expertise, and experience building **
 │   └── blog/                # one Markdown file per article
 ├── public/
 │   ├── blog/images/         # article covers and inline images
-│   ├── ProfilePic.webp
+│   ├── img/                 # home hero (stable URLs, preloaded from index.html)
+│   ├── favicon.svg, apple-touch-icon.png
+│   ├── og-image.jpg         # 1200×630 link-preview card
 │   └── _redirects
 ├── tools/
 │   └── blog/                # Vite plugin: Markdown -> HTML, prerender, sitemap, RSS
@@ -64,7 +66,6 @@ The site highlights my projects, technical expertise, and experience building **
 ├── index.html
 ├── tailwind.config.js       # design tokens: colour, type, elevation
 ├── vite.config.js
-├── vercel.json
 └── package.json
 ```
 
@@ -140,10 +141,14 @@ Failures surface the real EmailJS error in the UI and offer a pre-filled
 ## 🌐 Routing on Static Hosts
 
 This is a client-side routed SPA, so the host must rewrite unknown paths to
-`index.html` or deep links like `/resume` return 404. `public/_redirects`
-(Netlify-style) and `vercel.json` (Vercel) are both included; on Render the
-equivalent is a **Rewrite** rule `/*` → `/index.html` under the static site's
-*Redirects/Rewrites* settings.
+`index.html` or deep links like `/resume` return 404. On Render (the live
+host) that is a **Rewrite** rule `/*` → `/index.html` under the static site's
+*Redirects/Rewrites* settings; `public/_redirects` is the Netlify equivalent.
+
+Response headers (security headers and per-path `Cache-Control`) are also set
+in the Render dashboard. Print the exact values with
+`node tools/security-headers.js`: hashed `/assets/*` and versioned `/img/*`
+are cached for a year as `immutable`, everything else revalidates.
 
 The blog is the exception: `npm run build` also writes real HTML files for
 `/blog` and every `/blog/<slug>` (as both `<slug>.html` and

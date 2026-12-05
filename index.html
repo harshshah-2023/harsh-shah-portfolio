@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080C0F" />
 
+    <!-- Home LCP: start the hero image download while the HTML is still
+         parsing, instead of after the JS bundle has run. Home only, so other
+         routes don't pay for it. Must match the <img> in src/Pages/Home.jsx.
+         Editing this script changes its CSP hash (tools/security-headers.js). -->
+    <script>
+      (function () {
+        if (location.pathname !== "/") return;
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "image";
+        l.setAttribute("imagesrcset", "/img/heroMain-800.webp 800w, /img/heroMain-1400.webp 1400w");
+        l.setAttribute("imagesizes", "(max-width: 1024px) 95vw, 45vw");
+        l.setAttribute("fetchpriority", "high");
+        document.head.appendChild(l);
+      })();
+    </script>
+
     <!-- Blog light/dark theme, applied before first paint so blog pages don't
          flash dark. Mirrors src/blog/theme.js (key "blog-theme", default light). -->
     <script>
@@ -18,36 +35,35 @@
       })();
     </script>
 
-    <!-- type="image" is not a valid MIME type; browsers ignored the icon. -->
-    <link rel="icon" type="image/webp" href="/ProfilePic.webp" />
-    <link rel="apple-touch-icon" href="/ProfilePic.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Inter is the first family in tailwind.config.js; without this it fell back to the system font.
-         Source Serif 4 (article body) and JetBrains Mono (code) are used by the blog. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
-    />
+    <!-- Fonts are self-hosted (@fontsource-variable, imported in src/main.jsx):
+         no third-party connection blocks first paint. -->
     <link rel="alternate" type="application/rss+xml" title="Blog — Harsh Shah" href="/rss.xml" />
 
-    <title>Harsh Shah — Software Product Engineer</title>
+    <title>Harsh Shah — Agentic AI Engineer</title>
     <meta
       name="description"
-      content="Harsh Shah — Software Product Engineer building products end to end, from PRD and system architecture through design, implementation and release."
+      content="Harsh Shah — Agentic AI Engineer building Python agents that plan, call tools and check their own work, plus the full-stack and cloud engineering that keeps them running in production."
     />
     <meta name="author" content="Harsh Shah" />
 
     <!-- Link previews (LinkedIn, X, Slack, WhatsApp) -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Harsh Shah — Software Product Engineer" />
+    <meta property="og:title" content="Harsh Shah — Agentic AI Engineer" />
     <meta
       property="og:description"
-      content="Building products end to end: PRD, system architecture, design and implementation."
+      content="Python agents that plan, call tools and check their own work, built to hold up in production."
     />
-    <meta property="og:image" content="/ProfilePic.webp" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <!-- Crawlers need an absolute URL and a JPEG/PNG; %SITE_URL% is filled in by vite.config.js. -->
+    <meta property="og:image" content="%SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Harsh Shah — Agentic AI Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.jpg" />
   </head>
   <body>
     <div id="root"></div>

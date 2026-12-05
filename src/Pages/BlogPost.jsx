@@ -24,7 +24,7 @@ import {
 const shareImage = (post) =>
   post.coverImage && !/\.svg$/i.test(post.coverImage)
     ? new URL(post.coverImage, siteUrl).href
-    : `${siteUrl}/ProfilePic.webp`;
+    : `${siteUrl}/og-image.jpg`;
 
 /**
  * The single template every Markdown article renders through. Metadata is

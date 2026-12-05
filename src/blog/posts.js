@@ -9,8 +9,8 @@ export { posts, loadPost, siteUrl };
 
 export const AUTHOR = {
   name: "Harsh Shah",
-  role: "Software Product Engineer",
-  bio: "I build products end to end — from PRD and system architecture through design, implementation and release. I write about AI engineering, system design and the craft of shipping software.",
+  role: "Agentic AI Engineer",
+  bio: "I build Python agents that plan, call real tools and check their own work, and the engineering that keeps them running in production. I write about AI engineering, system design and the craft of shipping software.",
 };
 
 export const getPost = (slug) => posts.find((p) => p.slug === slug);

@@ -75,7 +75,7 @@ export default function CoverImage({ post, eager = false, decorative = true, sho
       src={post.coverImage}
       alt={decorative ? "" : post.coverAlt || ""}
       loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
+      fetchpriority={eager ? "high" : undefined}
       decoding="async"
       onError={() => setFailed(true)}
       className={`h-full w-full object-cover ${className}`}
