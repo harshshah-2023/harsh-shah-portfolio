@@ -9,7 +9,7 @@ export default function CodeExcerpt({ file, lang, source }) {
     <figure className="overflow-hidden rounded-xl border border-edge/[0.08] bg-ink-950 shadow-e2">
       <figcaption className="flex items-center justify-between gap-4 border-b border-edge/[0.06] bg-edge/[0.02] px-4 py-2.5">
         <span className="truncate font-mono text-xs text-mist-400">{file}</span>
-        <span className="shrink-0 text-[11px] font-medium uppercase tracking-[0.14em] text-mist-500">{lang}</span>
+        <span className="shrink-0 text-sm font-semibold text-mist-500">{lang}</span>
       </figcaption>
       <pre className="overflow-x-auto px-4 py-4 font-mono text-[0.8125rem] leading-[1.7] text-mist-200 sm:px-5">
         <code>

@@ -15,21 +15,17 @@ export default {
   theme: {
     extend: {
       /* ============================================================
-         COLOR — cool-tinted neutrals instead of flat grays/blacks.
-         `ink` carries a subtle blue-green cast so it sits in the same
-         family as the brand accent; `mist` is the matching cool text
-         ramp. `accent-500` is the existing brand colour, unchanged.
+         COLOR. `ink` = surfaces, `mist` = text, `accent` = links and
+         controls. Values are CSS variables (src/index.css), so
+         [data-theme="dark"] on any element swaps the whole set.
       ============================================================ */
-      // Values live in CSS variables (src/index.css) so a scope can swap the
-      // palette: the dark values below are the site default, and the blog
-      // switches to a light set via [data-theme="light"].
       colors: {
         ink: {
-          950: v("ink-950"), // deepest — page floor, hero wash
+          950: v("ink-950"), // inputs, panels
           900: v("ink-900"), // page background
           850: v("ink-850"), // alternating section background
           800: v("ink-800"), // card surface
-          750: v("ink-750"), // raised surface / hover
+          750: v("ink-750"), // raised surface
           700: v("ink-700"), // strong divider, inset field
         },
         mist: {
@@ -45,11 +41,11 @@ export default {
           200: v("accent-200"),
           300: v("accent-300"),
           400: v("accent-400"),
-          500: v("accent-500"), // rgb(70,135,145) — brand, unchanged
+          500: v("accent-500"), // blueprint blue
           600: v("accent-600"),
           700: v("accent-700"),
         },
-        // Hairlines and translucent fills: white on dark, near-black on light.
+        // Hairlines and translucent fills: near-black on light, white on dark.
         // Use as `border-edge/[0.08]`, `bg-edge/[0.03]`.
         edge: v("edge"),
       },
@@ -62,7 +58,7 @@ export default {
       ============================================================ */
       fontFamily: {
         sans: [
-          '"Inter Variable"', "Inter", "ui-sans-serif", "system-ui", "-apple-system",
+          '"Archivo Variable"', "Archivo", "ui-sans-serif", "system-ui", "-apple-system",
           "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif",
         ],
         // Long-form article body (blog). A text serif reads more easily
@@ -106,10 +102,9 @@ export default {
         e2: `0 1px 2px ${a(0.2)}, 0 6px 16px -6px ${a(0.28)}`,
         e3: `0 2px 4px ${a(0.22)}, 0 14px 34px -10px ${a(0.38)}`,
         e4: `0 4px 8px ${a(0.24)}, 0 28px 64px -16px ${a(0.48)}`,
-        // Accent-tinted lift: a 1px ring reads as a crisp edge, the wide
-        // layer as an ambient glow.
-        glow: "0 0 0 1px rgba(70,135,145,0.26), 0 8px 26px -10px rgba(70,135,145,0.34)",
-        "glow-lg": "0 0 0 1px rgba(70,135,145,0.34), 0 16px 44px -14px rgba(70,135,145,0.44)",
+        // Accent ring for hover and focus.
+        glow: "0 0 0 1px rgb(var(--accent-500) / 0.4)",
+        "glow-lg": "0 0 0 2px rgb(var(--accent-500) / 0.5)",
         // Top inner highlight — gives surfaces a lit edge.
         hairline: "inset 0 1px 0 rgba(255,255,255,0.05)",
       },
@@ -124,7 +119,6 @@ export default {
       },
 
       animation: {
-        'blob': 'blob 7s infinite',
         // Used by the mobile nav overlay; it was referenced but never defined,
         // so the menu appeared with no transition at all.
         'fadeIn': 'fadeIn 0.2s ease-out both',
@@ -138,20 +132,6 @@ export default {
         riseIn: {
           '0%': { opacity: '0', transform: 'translateY(8px) scale(0.99)' },
           '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
-        },
-        blob: {
-          '0%': {
-            transform: 'translate(0px, 0px) scale(1)',
-          },
-          '33%': {
-            transform: 'translate(30px, -50px) scale(1.1)',
-          },
-          '66%': {
-            transform: 'translate(-20px, 20px) scale(0.9)',
-          },
-          '100%': {
-            transform: 'translate(0px, 0px) scale(1)',
-          },
         }
       }
     },

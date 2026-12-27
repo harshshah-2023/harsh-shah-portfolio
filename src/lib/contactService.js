@@ -1,4 +1,5 @@
 import emailjs from "@emailjs/browser";
+import { CONTACT_EMAIL } from "./profile";
 
 /**
  * EmailJS configuration.
@@ -15,7 +16,7 @@ export const EMAILJS_CONFIG = {
   publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "dQHgsyU-EDyjLUEBS",
 };
 
-export const CONTACT_EMAIL = "harshshah9848@gmail.com";
+export { CONTACT_EMAIL };
 
 export const isEmailJsConfigured = () =>
   Boolean(

@@ -9,7 +9,7 @@ const fmt = (n) => n.toLocaleString("en-US");
 
 export default function MetricComparison({ metrics }) {
   return (
-    <figure className="rounded-2xl border border-edge/[0.08] bg-ink-850 p-5 shadow-hairline sm:p-7">
+    <figure className="rounded-lg border border-edge/[0.08] bg-ink-850 p-5 shadow-hairline sm:p-7">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-mist-400">
         <span className="inline-flex items-center gap-2">
           <span aria-hidden="true" className="h-2 w-4 rounded-[2px] bg-mist-600/70" /> Before

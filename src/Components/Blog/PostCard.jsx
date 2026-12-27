@@ -26,7 +26,7 @@ function Kicker({ post, prefix }) {
   const tag = primaryTag(post);
   if (!prefix && !tag) return null;
   return (
-    <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent-400">
+    <p className="text-sm font-medium  text-accent-400">
       {prefix}
       {prefix && tag && <span aria-hidden="true" className="mx-2 text-mist-600">/</span>}
       {tag}
@@ -45,7 +45,7 @@ export function FeaturedPost({ post, headingLevel = "h2" }) {
   return (
     <Link
       to={postUrl(post.slug)}
-      className="group grid gap-8 rounded-2xl md:grid-cols-[1.25fr_1fr] md:items-center lg:gap-14"
+      className="group grid gap-8 rounded-lg md:grid-cols-[1.25fr_1fr] md:items-center lg:gap-14"
     >
       <div className="aspect-[16/10] overflow-hidden rounded-xl bg-ink-850 ring-1 ring-edge/[0.08]">
         <CoverImage
@@ -57,7 +57,7 @@ export function FeaturedPost({ post, headingLevel = "h2" }) {
       </div>
       <div>
         <Kicker post={post} prefix={post.featured ? "Featured" : "Latest"} />
-        <Heading className="mt-4 font-reading text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-mist-50 sm:text-4xl lg:text-[2.75rem]">
+        <Heading className="mt-4 text-[2rem] font-[380] [font-stretch:112%] leading-[1.12] tracking-[-0.02em] text-mist-50 sm:text-4xl lg:text-[2.75rem]">
           <span className="title-underline">{post.title}</span>
         </Heading>
         <p className="mt-5 max-w-measure-sm text-base leading-relaxed text-mist-400 sm:text-lg">{post.description}</p>
@@ -85,7 +85,7 @@ export function PostRow({ post, headingLevel = "h3" }) {
     >
       <div className="min-w-0">
         <Kicker post={post} />
-        <Heading className="mt-2.5 font-reading text-[1.375rem] font-semibold leading-[1.22] tracking-[-0.012em] text-mist-50 sm:text-[1.625rem]">
+        <Heading className="mt-2.5 text-[1.375rem] font-[380] [font-stretch:112%] leading-[1.22] tracking-[-0.012em] text-mist-50 sm:text-[1.625rem]">
           <span className="title-underline">{post.title}</span>
         </Heading>
         <p className="mt-3 line-clamp-2 max-w-measure-sm text-[0.9375rem] leading-relaxed text-mist-400">
@@ -110,11 +110,11 @@ export function ArchiveRow({ post }) {
       <time dateTime={post.date} className="text-sm text-mist-500">
         {formatDate(post.date, "short").replace(/,.*$/, "")}
       </time>
-      <span className="font-reading text-lg font-semibold leading-snug text-mist-100 group-hover:text-accent-300">
+      <span className="text-lg font-[380] [font-stretch:112%] leading-snug text-mist-100 group-hover:text-accent-300">
         {post.title}
         {post.draft && <DraftBadge />}
       </span>
-      <span className="col-start-2 text-xs uppercase tracking-[0.14em] text-mist-500 sm:col-start-auto">
+      <span className="col-start-2 text-sm text-mist-500 sm:col-start-auto">
         {primaryTag(post)}
       </span>
     </Link>
@@ -130,7 +130,7 @@ export default function PostCard({ post, headingLevel = "h3" }) {
       className="group flex h-full flex-col"
     >
       <Kicker post={post} />
-      <Heading className="mt-3 font-reading text-xl font-semibold leading-snug text-mist-50">
+      <Heading className="mt-3 text-xl font-[380] [font-stretch:112%] leading-snug text-mist-50">
         <span className="title-underline">{post.title}</span>
       </Heading>
       <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-mist-400">{post.description}</p>

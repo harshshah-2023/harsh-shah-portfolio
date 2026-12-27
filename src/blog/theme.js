@@ -1,19 +1,19 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 /**
- * Light/dark theme for the blog section. Light is the default; the reader's
- * choice is remembered per browser. Outside /blog the site stays dark.
+ * Light/dark theme for the blog section. Dark is the default; the reader's
+ * choice is remembered per browser. Outside /blog the site is always dark.
  *
  * The same storage key and default are read by the inline script in
  * index.html, which sets data-theme before first paint so a blog page never
- * flashes dark before React mounts. Keep the two in sync.
+ * flashes the wrong theme before React mounts. Keep the two in sync.
  */
 
 export const THEME_KEY = "blog-theme";
-const DEFAULT_THEME = "light";
+const DEFAULT_THEME = "dark";
 
 // Matches --ink-900 in each palette (browser UI / mobile address bar colour).
-const THEME_COLOR = { light: "#FBFBF9", dark: "#080C0F" };
+const THEME_COLOR = { light: "#F6F4F0", dark: "#110D0A" };
 
 const listeners = new Set();
 

@@ -33,7 +33,7 @@ export default function StorySection({ section, number, label, hint, data }) {
       <header className="mb-7 flex items-baseline gap-4 border-t border-edge/[0.1] pt-6">
         <span className="font-mono text-xs text-accent-400">{number}</span>
         <div>
-          <h2 id={`${section}-title`} className="text-2xl font-semibold sm:text-[1.75rem]">
+          <h2 id={`${section}-title`} className="text-2xl font-medium sm:text-[1.75rem]">
             {label}
           </h2>
           <p className="mt-1 text-sm text-mist-500">{hint}</p>

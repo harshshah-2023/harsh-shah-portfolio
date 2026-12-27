@@ -78,7 +78,7 @@ export default function Blog() {
               <Rss size={15} aria-hidden="true" /> RSS
             </a>
           </div>
-          <h1 className="mt-6 max-w-4xl font-reading text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:mt-8 sm:text-6xl lg:text-[5.25rem]">
+          <h1 className="mt-6 max-w-4xl text-[2.75rem] font-[380] [font-stretch:112%] leading-[1.02] tracking-[-0.035em] sm:mt-8 sm:text-6xl lg:text-[5.25rem]">
             Notes on building software
           </h1>
           <div className="mt-6 flex flex-col gap-5 sm:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
@@ -162,7 +162,7 @@ export default function Blog() {
         {/* Every topic, for when there are more than fit in the tab row. */}
         {showAllTags && hiddenCount > 0 && (
           <div id="all-topics" className="animate-fadeIn border-b border-edge/[0.08] py-5">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-mist-500">All topics</p>
+            <p className="mb-3 text-sm font-medium  text-mist-500">All topics</p>
             <ul className="flex list-none flex-wrap gap-2 p-0">
               {tags.map((tag) => (
                 <li key={tag.slug}>
@@ -191,7 +191,7 @@ export default function Blog() {
           /* ============ FILTERED RESULTS ============ */
           <section aria-labelledby="results-heading" className="mx-auto max-w-4xl pt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-edge/[0.08] pb-5">
-              <h2 id="results-heading" className="text-lg font-semibold" aria-live="polite">
+              <h2 id="results-heading" className="text-lg font-medium" aria-live="polite">
                 {results.length} {results.length === 1 ? "article" : "articles"}
                 {activeTagName && <span className="font-normal text-mist-400"> in {activeTagName}</span>}
                 {query.trim() && <span className="font-normal text-mist-400"> matching “{query.trim()}”</span>}
@@ -271,7 +271,7 @@ export default function Blog() {
 
 function SectionLabel({ id, children }) {
   return (
-    <h2 id={id} className="border-b border-edge/[0.12] pb-3 text-xs font-semibold uppercase tracking-[0.18em] text-mist-400">
+    <h2 id={id} className="border-b border-edge/[0.12] pb-3 text-sm font-medium text-mist-400">
       {children}
     </h2>
   );
@@ -302,7 +302,7 @@ function Archive({ posts: list }) {
     <div>
       {years.map(({ year, posts: group }) => (
         <div key={year} className="grid border-b border-edge/[0.08] pt-2 last:border-b-0 sm:grid-cols-[5rem_minmax(0,1fr)]">
-          <h3 className="pt-4 font-reading text-lg font-semibold text-mist-500 tabular sm:pt-[1.1rem]">{year}</h3>
+          <h3 className="pt-4 text-lg font-[380] [font-stretch:112%] text-mist-500 tabular sm:pt-[1.1rem]">{year}</h3>
           <ul className="list-none divide-y divide-edge/[0.06] p-0">
             {group.map((post) => (
               <li key={post.slug}>
@@ -332,7 +332,7 @@ function AboutRail() {
             className="h-11 w-11 rounded-full object-cover ring-1 ring-edge/[0.12]"
           />
           <div>
-            <p className="font-semibold text-mist-50">{AUTHOR.name}</p>
+            <p className="font-medium text-mist-50">{AUTHOR.name}</p>
             <p className="text-sm text-mist-500">{AUTHOR.role}</p>
           </div>
         </div>
@@ -376,7 +376,7 @@ function EmptyState({ title, body, action }) {
       <span aria-hidden="true" className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-edge/[0.1] text-mist-500">
         <Search size={18} />
       </span>
-      <p className="font-reading text-2xl font-semibold text-mist-50">{title}</p>
+      <p className="text-2xl font-[380] [font-stretch:112%] text-mist-50">{title}</p>
       <p className="mt-3 max-w-measure-sm text-mist-400">{body}</p>
       {action}
     </div>

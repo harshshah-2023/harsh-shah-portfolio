@@ -13,12 +13,12 @@ export default function SystemDiagram({ diagram }) {
   const selected = all.find((n) => n.id === selectedId) || all[0];
 
   return (
-    <figure className="rounded-2xl border border-edge/[0.08] bg-ink-850 p-5 shadow-hairline sm:p-7">
+    <figure className="rounded-lg border border-edge/[0.08] bg-ink-850 p-5 shadow-hairline sm:p-7">
       <div className="grid gap-8 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-10">
         <div className="space-y-7">
           {diagram.lanes.map((lane, laneIndex) => (
             <div key={lane.label}>
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">{lane.label}</p>
+              <p className="text-sm font-semibold text-mist-500">{lane.label}</p>
               <ol className="relative mt-3">
                 {/* The rail. Dashed for secondary lanes. */}
                 <span
@@ -65,7 +65,7 @@ export default function SystemDiagram({ diagram }) {
 
         <div aria-live="polite" className="hidden md:block">
           <div key={selected.id} className="animate-riseIn md:sticky md:top-28">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent-400">{selected.lane.label}</p>
+            <p className="text-sm font-semibold text-accent-400">{selected.lane.label}</p>
             <p className="mt-3 font-mono text-lg text-mist-50">{selected.label}</p>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-mist-300">{selected.detail}</p>
           </div>

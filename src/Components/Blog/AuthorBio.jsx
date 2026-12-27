@@ -12,7 +12,7 @@ export default function AuthorBio({ name }) {
   if (name && name !== AUTHOR.name) {
     return (
       <div className="border-t-2 border-mist-50 pt-6">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-mist-500">Written by</p>
+        <p className="text-sm font-semibold text-mist-500">Written by</p>
         <p className="mt-2 text-lg font-semibold text-mist-50">{name}</p>
       </div>
     );
@@ -30,7 +30,7 @@ export default function AuthorBio({ name }) {
         className="h-[72px] w-[72px] shrink-0 rounded-full object-cover ring-1 ring-edge/[0.12]"
       />
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-mist-500">Written by</p>
+        <p className="text-sm font-semibold text-mist-500">Written by</p>
         <p className="mt-2 font-reading text-xl font-semibold text-mist-50">{AUTHOR.name}</p>
         <p className="text-sm text-accent-300">{AUTHOR.role}</p>
         <p className="mt-3 text-[0.9375rem] text-mist-400 max-w-measure">{AUTHOR.bio}</p>

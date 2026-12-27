@@ -1,0 +1,219 @@
+/* ============================================================
+   THE JOURNEY (home page)
+   One dark room. The threads of light are the only lamp in it:
+   warm amber where people decide, cool ice where machines work.
+============================================================ */
+
+/* Section grounds shared with the inner pages. */
+.world-explore { --bg: #1d140d; --fg: #f6ecdf; }
+.world-develop { --bg: #0f1b22; --fg: #e8f3fa; }
+.world-deploy  { --bg: #1a120c; --fg: #f6ecdf; }
+
+.journey {
+  --bg: #0f0b08;
+  --fg: #f6ecdf;
+  position: relative;
+  isolation: isolate;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/* The track is exactly as tall as the journey, so the pinned canvas leaves
+   with the last stage instead of hanging over the section below. */
+.journey-track {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.journey-canvas {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  /* Lamplight on the wall behind the object. */
+  background:
+    radial-gradient(60vmax 46vmax at 50% 46%, rgb(120 66 24 / 0.32), transparent 70%),
+    linear-gradient(#0f0b08, #0b0a0b);
+}
+
+.journey-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.journey-canvas canvas[data-dragging] { cursor: grabbing; }
+
+.journey-labels {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  color: #e4f3ff;
+  font-size: 0.8125rem;
+}
+.journey-labels span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.25;
+  text-shadow: 0 0 6px #0f0b08, 0 0 3px #0f0b08;
+}
+.journey-labels small { display: block; font-size: 0.75rem; color: #9fb6c6; }
+
+/* Stage names around the opening loop; --lit follows the light. */
+.journey-stations {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.journey-stations a {
+  --lit: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.5rem;
+  color: color-mix(in srgb, #fff6ea calc(var(--lit) * 100%), #cbbba9);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 0 8px #0f0b08, 0 0 3px #0f0b08;
+  pointer-events: auto;
+}
+.journey-stations small { display: block; font-size: 0.8125rem; color: rgb(var(--mist-400)); }
+.journey-stations a:hover { color: #ffc48a; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+
+/* ---- Hero ---- */
+.hero, .stage { position: relative; height: 100vh; }
+.hero {
+  height: 100svh;
+  min-height: 34rem;
+}
+.hero-foot {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--gutter) 5.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  opacity: var(--shown, 1);
+  pointer-events: none;
+}
+.hero-foot :is(a, p, h1) { pointer-events: auto; }
+.hero-name { font-size: clamp(3.25rem, 8.6vw, 9.5rem); line-height: 0.86; white-space: nowrap; margin-left: -0.05em; }
+.hero-copy { width: min(24.5rem, 100%); }
+.hero-thesis {
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  line-height: 1.38;
+  text-wrap: balance;
+}
+.hero-role { margin-top: 0.75rem; color: rgb(var(--mist-400)); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.5rem; }
+
+/* ---- Stages ---- */
+.stage-pin {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 5rem var(--gutter) 5.5rem;
+  pointer-events: none;
+}
+.stage-pin--right { justify-content: flex-end; }
+.stage-copy { width: min(29rem, 38vw); opacity: var(--shown, 1); }
+.stage-copy :is(p, a, button) { pointer-events: auto; }
+
+.stage-title span { display: block; white-space: nowrap; }
+.stage-title span:first-child { font-size: clamp(3.25rem, 7.4vw, 7.75rem); line-height: 0.9; margin-left: -0.05em; }
+.stage-title span:last-child { margin-top: 0.35em; font-size: clamp(1.5rem, 2.5vw, 2.625rem); line-height: 1; color: #ffc48a; }
+
+.stage-body {
+  margin-top: 1.75rem;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.stage-proof {
+  margin-top: 1rem;
+  color: rgb(var(--mist-400));
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.stage-proof a { color: var(--fg); }
+.stage-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.75rem;
+  min-height: 3rem;
+}
+.stage-action p { flex: 1 1 11rem; color: #ffc48a; }
+
+/* ---- Stage rail: a thread with a bead of light on it ---- */
+.rail {
+  position: fixed;
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding-bottom: 1rem;
+  color: #f6ecdf;
+  transition: opacity 300ms ease-out, visibility 300ms;
+}
+.rail::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.22;
+}
+.rail[data-visible="false"] { opacity: 0; visibility: hidden; }
+.rail a {
+  position: relative;
+  padding-top: 0.875rem;
+  font-size: 0.875rem;
+  color: rgb(var(--mist-400));
+  transition: color 400ms;
+}
+.rail a::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, #ffc48a, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rail a:hover, .rail a[aria-current] { color: #f6ecdf; }
+.rail a[aria-current]::before { transform: scaleX(1); }
+
+/* ---- Narrow and portrait screens: object above, copy below ---- */
+@media (max-width: 767px), (max-aspect-ratio: 19/20) {
+  .hero-foot { bottom: 4.5rem; gap: 1.25rem; }
+  .hero-name { font-size: clamp(2.75rem, 15.8vw, 7rem); }
+  .stage-pin { align-items: flex-end; justify-content: flex-start; padding-bottom: 4.5rem; }
+  .stage-copy { width: 100%; max-width: 38rem; }
+  .stage-title span:first-child { font-size: clamp(3rem, 15vw, 6rem); }
+  .stage-title span:last-child { font-size: clamp(1.25rem, 5.6vw, 2.25rem); }
+  .stage-body { margin-top: 1rem; font-size: 1rem; line-height: 1.45; }
+  .stage-proof { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.45; }
+  .stage-action { margin-top: 1rem; }
+  .rail a { font-size: 0.75rem; }
+  .journey-labels { font-size: 0.6875rem; }
+  .journey-labels small, .journey-stations small { display: none; }
+  .journey-stations a { font-size: 0.8125rem; }
+}

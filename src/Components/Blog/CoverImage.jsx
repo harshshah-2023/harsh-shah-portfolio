@@ -75,7 +75,8 @@ export default function CoverImage({ post, eager = false, decorative = true, sho
       src={post.coverImage}
       alt={decorative ? "" : post.coverAlt || ""}
       loading={eager ? "eager" : "lazy"}
-      fetchpriority={eager ? "high" : undefined}
+      // React 18.2 only knows the lowercase name; ESLint only the camelCase one.
+      {...(eager && { fetchpriority: "high" })}
       decoding="async"
       onError={() => setFailed(true)}
       className={`h-full w-full object-cover ${className}`}

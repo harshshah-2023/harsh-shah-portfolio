@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from "lucide-react";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { AlertCircle, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import Stretch from "../Components/common/Stretch";
+import { SOCIAL } from "../lib/profile";
 import {
   CONTACT_EMAIL,
   buildMailtoFallback,
@@ -85,58 +86,38 @@ export default function ContactUs() {
   const sending = status.state === "sending";
 
   return (
-    <section className="relative bg-gradient-to-b from-ink-950 via-ink-900 to-ink-850 py-24 px-6 md:px-16 xl:px-24 overflow-hidden">
-      {/* Ambient glow. Rendered as a radial gradient rather than a huge blur()
-          filter - a 140px blur forces a full-viewport repaint on every scroll
-          frame and was the main source of jank on this page. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-16 top-0 w-[450px] h-[450px] rounded-full opacity-50"
-        style={{ background: "radial-gradient(circle, rgba(70,135,145,0.34) 0%, transparent 70%)" }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 w-[430px] h-[430px] rounded-full opacity-50"
-        style={{ background: "radial-gradient(circle, rgba(45,89,97,0.5) 0%, transparent 70%)" }}
-      />
-
-      <div className="relative max-w-7xl mx-auto grid gap-16 md:grid-cols-2 items-start">
-        {/* LEFT INFO PANEL */}
-        <div className="text-center md:text-left px-2 animate-riseIn">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
-            Let&rsquo;s <span className="text-accent-500">Connect.</span>
-          </h1>
-
-          <p className="text-mist-400 mt-6 max-w-measure-sm mx-auto md:mx-0 text-base sm:text-lg">
-            Whether it&rsquo;s work, collaboration, or an idea worth exploring &mdash; my inbox is open.
+    <section className="world-deploy page-top min-h-screen bg-[var(--bg)] pb-[clamp(5rem,9vw,8rem)] text-[color:var(--fg)]">
+      <div className="wrap grid items-start gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <Stretch as="h1" className="text-page !text-[clamp(2.75rem,7vw,7rem)] text-[color:inherit]">
+            Tell me <br />what you <br />need
+          </Stretch>
+          <p className="text-lead mt-8 max-w-[36ch]">
+            Work, a collaboration, or an idea that&rsquo;s still rough: my inbox is open.
           </p>
-
-          <div className="mt-12 grid gap-4 max-w-sm mx-auto md:mx-0">
-            <InfoCard
-              icon={<Mail aria-hidden="true" />}
-              title="Email"
-              value={CONTACT_EMAIL}
-              link={`mailto:${CONTACT_EMAIL}`}
-            />
-            <InfoCard icon={<Phone aria-hidden="true" />} title="Phone" value="Available on request" />
-            <InfoCard icon={<MapPin aria-hidden="true" />} title="Location" value="India — Remote Friendly" />
-          </div>
-
-          <div className="flex justify-center md:justify-start gap-2 mt-8">
-            <Social label="GitHub" icon={<FaGithub />} link="https://github.com/harshshah-2023" />
-            <Social label="LinkedIn" icon={<FaLinkedin />} link="https://www.linkedin.com/in/harsh-shah-9848hs" />
-            <Social label="Email" icon={<FaEnvelope />} link={`mailto:${CONTACT_EMAIL}`} />
-          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2 text-lg">
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="link-line">{CONTACT_EMAIL}</a>
+            </li>
+            {SOCIAL.map((item) => (
+              <li key={item.label}>
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className="link-line">
+                  {item.label} <ArrowUpRight size={16} aria-hidden="true" className="inline" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5">Based in India, happy to work remotely. Phone number on request.</p>
         </div>
 
         {/* FORM PANEL */}
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="animate-riseIn surface rounded-2xl bg-white/[0.04] backdrop-blur-xl p-6 sm:p-8 shadow-e4 max-w-lg w-full mx-auto"
+          className="contact-form w-full rounded-lg bg-ink-850 p-6 text-mist-300 sm:p-9 lg:col-span-5"
         >
-          <h2 className="text-2xl sm:text-3xl font-semibold">Send Message</h2>
-          <p className="text-mist-500 text-sm mt-2 mb-8">I usually reply within a few hours.</p>
+          <h2 className="text-2xl font-medium sm:text-3xl">Send a message</h2>
+          <p className="mb-8 mt-2 text-mist-400">I usually reply within a few hours.</p>
 
           <Input label="Name" autoComplete="name" {...fieldProps("name")} inputRef={firstFieldRef} />
           <Input label="Email" type="email" autoComplete="email" {...fieldProps("email")} />
@@ -161,22 +142,17 @@ export default function ContactUs() {
           <button
             type="submit"
             disabled={sending}
-            className="w-full mt-8 flex items-center justify-center gap-2 rounded-lg
-                       bg-accent-500 py-4 text-base font-semibold text-ink-950 shadow-glow
-                       transition duration-200 ease-soft
-                       hover:-translate-y-0.5 hover:bg-accent-400 hover:shadow-glow-lg
-                       disabled:opacity-60 disabled:cursor-not-allowed
-                       disabled:hover:translate-y-0 disabled:hover:shadow-glow"
+            className="btn btn-solid mt-2 w-full"
           >
             {sending ? (
               <span
-                className="w-[18px] h-[18px] rounded-full border-2 border-black/30 border-t-black animate-spin"
+                className="w-[18px] h-[18px] rounded-full animate-spin border-2 border-current border-t-transparent"
                 aria-hidden="true"
               />
             ) : (
-              <Send size={18} aria-hidden="true" />
+              <ArrowRight size={18} aria-hidden="true" className="order-last" />
             )}
-            {sending ? "Sending..." : "Send Message"}
+            {sending ? "Sending" : "Send message"}
           </button>
 
           <div aria-live="polite" role="status">
@@ -185,8 +161,8 @@ export default function ContactUs() {
                   key={status.msg}
                   className={`animate-riseIn mt-6 p-4 rounded-lg border text-sm flex items-start gap-2 ${
                     status.state === "success"
-                      ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-200"
-                      : "bg-red-500/10 border-red-500/25 text-red-200"
+                      ? "border-[#a9dcff]/50 bg-[#a9dcff]/10 text-[#d6eeff]"
+                      : "border-[#ff8a73]/60 bg-[#ff8a73]/10 text-[#ffc9bd]"
                   }`}
                 >
                   {status.state === "success" ? (
@@ -199,7 +175,7 @@ export default function ContactUs() {
                     {status.showFallback && (
                       <>
                         {" "}
-                        <a href={mailtoHref} className="underline underline-offset-2 font-medium hover:text-mist-50">
+                        <a href={mailtoHref} className="underline underline-offset-2 font-medium">
                           Send it by email instead
                         </a>
                         .
@@ -217,48 +193,9 @@ export default function ContactUs() {
 
 /* ========== COMPONENTS ========== */
 
-const InfoCard = ({ icon, title, value, link }) => {
-  const content = (
-    <>
-      <div className="p-3 rounded-lg bg-white/[0.04] border border-white/[0.07] text-accent-400
-                      transition duration-200 group-hover:border-accent-500/40">{icon}</div>
-      <div>
-        <p className="text-mist-500 text-xs font-medium uppercase tracking-[0.12em]">{title}</p>
-        <p className="mt-1 font-medium text-mist-200 transition duration-200 group-hover:text-accent-300">{value}</p>
-      </div>
-    </>
-  );
-
-  const className = "flex gap-4 items-center group transition duration-200 ease-soft hover:-translate-y-0.5 text-left";
-
-  // Cards without a link were rendering as <a href={undefined}>, a focusable
-  // no-op link. Render a plain div in that case.
-  return link ? (
-    <a href={link} className={className}>
-      {content}
-    </a>
-  ) : (
-    <div className={className}>{content}</div>
-  );
-};
-
-const Social = ({ icon, link, label }) => (
-  <a
-    href={link}
-    aria-label={label}
-    target={link.startsWith("mailto:") ? undefined : "_blank"}
-    rel="noopener noreferrer"
-    className="p-3 rounded-lg border border-white/[0.07] bg-white/[0.04] text-mist-400
-               shadow-e1 transition duration-200 ease-soft
-               hover:-translate-y-0.5 hover:border-accent-500/40 hover:text-accent-300 hover:shadow-glow"
-  >
-    {icon}
-  </a>
-);
-
 const Input = ({ label, name, error, inputRef, ...props }) => (
   <div className="mb-6">
-    <label htmlFor={name} className="text-xs font-medium uppercase tracking-[0.12em] text-mist-500">
+    <label htmlFor={name} className="font-medium text-mist-50">
       {label}
     </label>
     <input
@@ -268,13 +205,10 @@ const Input = ({ label, name, error, inputRef, ...props }) => (
       ref={inputRef}
       aria-invalid={error ? "true" : undefined}
       aria-describedby={error ? `${name}-error` : undefined}
-      className={`w-full mt-2 px-4 py-3 rounded-lg bg-ink-800/80 border text-sm text-mist-100
-        placeholder:text-mist-600 outline-none transition duration-200
-        focus:border-accent-500/50 focus:bg-ink-800 focus:ring-2 focus:ring-accent-500/30
-        ${error ? "border-red-500/60" : "border-white/[0.08] hover:border-white/[0.14]"}`}
+      className={`field ${error ? "field-error" : ""}`}
     />
     {error && (
-      <p id={`${name}-error`} className="text-red-300 text-xs mt-2">
+      <p id={`${name}-error`} className="mt-2 text-sm font-medium text-[#ff9d8a]">
         {error}
       </p>
     )}
@@ -283,7 +217,7 @@ const Input = ({ label, name, error, inputRef, ...props }) => (
 
 const Textarea = ({ label, name, error, ...props }) => (
   <div className="mb-6">
-    <label htmlFor={name} className="text-xs font-medium uppercase tracking-[0.12em] text-mist-500">
+    <label htmlFor={name} className="font-medium text-mist-50">
       {label}
     </label>
     <textarea
@@ -293,13 +227,10 @@ const Textarea = ({ label, name, error, ...props }) => (
       rows={6}
       aria-invalid={error ? "true" : undefined}
       aria-describedby={error ? `${name}-error` : undefined}
-      className={`w-full mt-2 px-4 py-3 rounded-lg bg-ink-800/80 border text-sm text-mist-100
-        placeholder:text-mist-600 outline-none transition duration-200
-        focus:border-accent-500/50 focus:bg-ink-800 focus:ring-2 focus:ring-accent-500/30
-        ${error ? "border-red-500/60" : "border-white/[0.08] hover:border-white/[0.14]"}`}
+      className={`field ${error ? "field-error" : ""}`}
     />
     {error && (
-      <p id={`${name}-error`} className="text-red-300 text-xs mt-2">
+      <p id={`${name}-error`} className="mt-2 text-sm font-medium text-[#ff9d8a]">
         {error}
       </p>
     )}

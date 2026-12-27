@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import Stretch from "./common/Stretch";
 
 /*
-  Home § 03 — Disciplines.
-  A ranked index (left) drives a "spec sheet" (right). Each discipline has its
-  own working loop, drawn as a small circuit with a signal travelling round it.
-  CSS/SVG only: the home page stays free of animation libraries.
+  Disciplines (About page). An index on the left drives a detail sheet on the
+  right; each discipline has its own working loop, drawn as a small circuit.
 */
 
 const DISCIPLINES = [
@@ -135,8 +132,6 @@ const DISCIPLINES = [
 
 const ALSO = ["Platform Engineering", "Machine Learning Systems", "MLOps", "Kubernetes", "Observability"];
 
-const pad = (n) => String(n + 1).padStart(2, "0");
-
 /** True on viewports wide enough for the two-column layout. */
 function useWide() {
   const query = "(min-width: 1024px)";
@@ -207,7 +202,7 @@ function LoopDiagram({ loop, core }) {
           <circle cx={n.x} cy={n.y} r="4" className="fill-accent-500 disc-node"
             style={{ animationDuration: `${DUR}s`, animationDelay: `${(i * DUR) / 4}s` }} />
           <text x={n.lx} y={n.ly} textAnchor={n.anchor} className="fill-mist-200 font-mono" fontSize="13">
-            <tspan className="fill-mist-600">{pad(i)} </tspan>{loop[i]}
+            {loop[i]}
           </text>
         </g>
       ))}
@@ -219,7 +214,7 @@ function Chips({ items }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {items.map((t) => (
-        <li key={t} className="font-mono text-[11px] leading-5 px-2 rounded border border-edge/[0.08] text-mist-400">
+        <li key={t} className="rounded border border-edge/[0.16] px-2 py-0.5 text-[0.8125rem] text-mist-300">
           {t}
         </li>
       ))}
@@ -227,22 +222,16 @@ function Chips({ items }) {
   );
 }
 
-function SpecSheet({ d, index, id, labelledBy }) {
+function SpecSheet({ d, id, labelledBy }) {
   return (
     <div id={id} role="tabpanel" aria-labelledby={labelledBy} tabIndex={0}
-      className="relative rounded-2xl border border-edge/[0.08] bg-ink-850/60 shadow-e3 overflow-hidden
+      className="relative overflow-hidden rounded-lg bg-ink-950
                  focus:outline-none focus-visible:ring-1 focus-visible:ring-accent-500/60 animate-riseIn">
-      {/* sheet header: a spec-plate strip */}
-      <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3 border-b border-edge/[0.07]
-                      font-mono text-[11px] uppercase tracking-[0.16em] text-mist-500">
-        <span>Spec / {pad(index)}</span>
-        <span className="truncate">{d.short}{d.tag ? ` · ${d.tag}` : ""}</span>
-      </div>
 
-      <div className="px-5 sm:px-7 pt-6 pb-7">
+      <div className="p-5 sm:p-8">
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:items-center">
           <div>
-            <h3 className="text-2xl sm:text-3xl font-semibold text-mist-50">{d.name}</h3>
+            <h3 className="text-2xl sm:text-3xl font-medium text-mist-50">{d.name}</h3>
             <p className="mt-3 max-w-measure-sm text-mist-300 text-base">{d.thesis}</p>
           </div>
           <div className="max-w-[22rem] w-full mx-auto md:mx-0" key={d.key}>
@@ -254,7 +243,7 @@ function SpecSheet({ d, index, id, labelledBy }) {
         <dl className="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-3 border-t border-edge/[0.07] pt-6">
           {d.stack.map((g) => (
             <div key={g.label}>
-              <dt className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-400">{g.label}</dt>
+              <dt className="mb-2.5 text-sm font-medium text-mist-50">{g.label}</dt>
               <dd><Chips items={g.items} /></dd>
             </div>
           ))}
@@ -262,14 +251,14 @@ function SpecSheet({ d, index, id, labelledBy }) {
 
         {/* selected work */}
         <div className="mt-8 border-t border-edge/[0.07] pt-6">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-mist-500">Selected work</p>
+          <p className="mb-4 text-sm font-medium text-mist-50">Selected work</p>
           <ul className="grid gap-4 sm:grid-cols-2">
             {d.work.map((w) => (
               <li key={w.name} className="group rounded-xl border border-edge/[0.07] bg-edge/[0.02] p-4
                                          transition duration-200 ease-soft hover:border-accent-500/40 hover:bg-edge/[0.04]">
-                <p className="font-semibold text-mist-100">{w.name}</p>
+                <p className="font-medium text-mist-100">{w.name}</p>
                 <p className="mt-1.5 text-sm text-mist-400">{w.desc}</p>
-                <p className="mt-3 font-mono text-[11px] text-mist-500">{w.tech.join("  /  ")}</p>
+                <p className="mt-3 text-sm text-mist-500">{w.tech.join(", ")}</p>
               </li>
             ))}
           </ul>
@@ -299,33 +288,18 @@ export default function PortfolioSkillsShowcase() {
     tabs.current[next]?.focus();
   };
 
-  const panel = <SpecSheet d={d} index={active} id={panelId} labelledBy={`disc-tab-${d.key}`} />;
+  const panel = <SpecSheet d={d} id={panelId} labelledBy={`disc-tab-${d.key}`} />;
 
   return (
     <section aria-labelledby="disciplines-title"
-      className="relative w-full px-6 sm:px-8 md:px-16 py-24 md:py-32 bg-ink-900 overflow-hidden">
-      {/* blueprint grid, fading out toward the edges */}
-      <div aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60
-                   [background-image:linear-gradient(rgb(var(--edge)/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--edge)/0.035)_1px,transparent_1px)]
-                   [background-size:48px_48px]
-                   [mask-image:radial-gradient(ellipse_at_30%_20%,#000_10%,transparent_70%)]" />
-
-      <div className="relative mx-auto max-w-7xl">
-        {/* ===== header ===== */}
-        <header className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end mb-14 md:mb-20">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-mist-500">
-              <span className="text-accent-400">§ 03</span> &nbsp;Disciplines, ranked by focus
-            </p>
-            <h2 id="disciplines-title"
-              className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-semibold text-mist-50">
-              I build agents that act, <span className="text-mist-500">and the software around them that has to keep working.</span>
-            </h2>
-          </div>
-          <p className="text-mist-400 text-base sm:text-lg max-w-measure-sm lg:pb-2">
-            Five disciplines, one practice: from system design to production deployment.
-            Pick one to see how I work in it, what I reach for, and where I&apos;ve shipped it.
+      className="page-band bg-ink-900">
+      <div className="wrap">
+        <header className="mb-14 grid gap-6 md:mb-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+          <Stretch id="disciplines-title" className="text-title">
+            Five disciplines, one practice
+          </Stretch>
+          <p className="text-lead max-w-[40ch]">
+            Pick one to see how I work in it, what I reach for, and where I&apos;ve used it.
           </p>
         </header>
 
@@ -354,18 +328,14 @@ export default function PortfolioSkillsShowcase() {
                     <span aria-hidden="true"
                       className={`absolute left-0 top-3 bottom-3 w-[2px] rounded-full transition duration-300 ease-soft origin-top
                                   ${on ? "bg-accent-500 scale-y-100" : "bg-accent-500 scale-y-0"}`} />
-                    <span className={`font-mono text-sm tabular-nums ${on ? "text-accent-400" : "text-mist-600"}`}>
-                      {pad(i)}
-                    </span>
                     <span className="flex-1 min-w-0">
-                      <span className={`block text-xl sm:text-2xl xl:text-3xl font-semibold transition duration-200 ease-soft
+                      <span className={`block text-xl sm:text-2xl xl:text-3xl font-medium transition duration-200 ease-soft
                                         ${on ? "text-mist-50 translate-x-1" : "text-mist-500 group-hover:text-mist-200"}`}>
                         {item.name}
                       </span>
                     </span>
                     {item.tag && (
-                      <span className="hidden sm:inline-block shrink-0 self-center font-mono text-[10px] uppercase tracking-[0.16em]
-                                       px-2 py-1 rounded border border-accent-500/50 text-accent-300">
+                      <span className="hidden sm:inline-block shrink-0 self-center text-sm font-medium text-accent-400">
                         {item.tag}
                       </span>
                     )}
@@ -378,7 +348,7 @@ export default function PortfolioSkillsShowcase() {
 
             {/* secondary disciplines */}
             <div className="pt-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist-500 mb-3">Also fluent in</p>
+              <p className="text-sm font-medium text-mist-50 mb-2">Also fluent in</p>
               <p className="text-mist-400 text-sm leading-7">
                 {ALSO.map((a, i) => (
                   <span key={a}>
@@ -393,19 +363,6 @@ export default function PortfolioSkillsShowcase() {
           {wide && <div className="lg:sticky lg:top-28">{panel}</div>}
         </div>
 
-        {/* ===== CTA ===== */}
-        <div className="mt-16 md:mt-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6
-                        border-t border-edge/[0.08] pt-8">
-          <p className="text-mist-300 text-lg">Have an agent, a product or a platform that needs building?</p>
-          <Link to="/contact"
-            className="group inline-flex items-center gap-2 self-start rounded-lg border border-accent-500/60 px-6 py-3
-                       text-sm font-semibold text-mist-100 shadow-e2 transition duration-200 ease-soft
-                       hover:-translate-y-0.5 hover:bg-accent-500 hover:text-ink-950 hover:shadow-glow-lg">
-            Let&apos;s build something together
-            <ArrowUpRight size={16} aria-hidden="true"
-              className="transition duration-200 ease-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </div>
       </div>
     </section>
   );

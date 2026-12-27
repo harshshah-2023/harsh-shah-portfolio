@@ -55,7 +55,7 @@ function Story({ story }) {
             <ArrowLeft size={16} aria-hidden="true" /> Behind the Build
           </Link>
 
-          <p className="mt-10 text-xs font-medium uppercase tracking-[0.16em] text-accent-400">
+          <p className="mt-10 text-sm font-medium  text-accent-400">
             {story.domain}
             <span aria-hidden="true" className="mx-2 text-mist-600">/</span>
             <span className="tabular">{story.year}</span>
@@ -66,7 +66,7 @@ function Story({ story }) {
             )}
           </p>
 
-          <h1 className="mt-4 font-reading text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[4.25rem]">
+          <h1 className="mt-4 text-[2.5rem] font-[380] [font-stretch:112%] leading-[1.05] tracking-[-0.03em] sm:text-[3.5rem] lg:text-[4.25rem]">
             {story.title}
           </h1>
           <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-mist-400 sm:text-[1.3125rem]">{story.dek}</p>
@@ -89,7 +89,7 @@ function Story({ story }) {
         {(story.call || firstTradeoff || story.headline) && (
           <section
             aria-label="At a glance"
-            className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-edge/[0.08] bg-edge/[0.08] md:grid-cols-3"
+            className="mt-10 grid gap-px overflow-hidden rounded-lg border border-edge/[0.08] bg-edge/[0.08] md:grid-cols-3"
           >
             {story.call && <Glance label="The call" text={story.call} serif />}
             {firstTradeoff && (
@@ -107,7 +107,7 @@ function Story({ story }) {
                 label="Outcome"
                 text={
                   <>
-                    <span className="block text-2xl font-semibold tracking-[-0.02em] text-mist-50 tabular">
+                    <span className="block text-2xl font-medium tracking-[-0.02em] text-mist-50 tabular">
                       {story.headline.value}
                     </span>
                     <span className="mt-1 block text-sm text-mist-400">{story.headline.label}</span>
@@ -137,7 +137,7 @@ function Story({ story }) {
             {/* ============ EVIDENCE & LINKS ============ */}
             <footer className="grid gap-10 border-t border-edge/[0.1] pt-8 sm:grid-cols-2">
               <div>
-                <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">Evidence</h2>
+                <h2 className="text-sm font-medium  text-mist-500">Evidence</h2>
                 <ul className="mt-3 space-y-2 text-sm leading-relaxed text-mist-400">
                   {story.sources.map((src) => (
                     <li key={src.label}>
@@ -154,7 +154,7 @@ function Story({ story }) {
               </div>
               {story.links.length > 0 && (
                 <div>
-                  <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">Related</h2>
+                  <h2 className="text-sm font-medium  text-mist-500">Related</h2>
                   <ul className="mt-3 space-y-2 text-sm">
                     {story.links.map((l) => (
                       <li key={l.label}>
@@ -177,10 +177,10 @@ function Story({ story }) {
             {next && next !== story && (
               <Link
                 to={storyUrl(next.slug)}
-                className="group block rounded-2xl border border-edge/[0.08] p-6 transition duration-200 ease-soft hover:border-accent-500/40 hover:bg-edge/[0.03] sm:p-8"
+                className="group block rounded-lg border border-edge/[0.08] p-6 transition duration-200 ease-soft hover:border-accent-500/40 hover:bg-edge/[0.03] sm:p-8"
               >
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">Next story</p>
-                <p className="mt-3 flex items-start justify-between gap-6 font-reading text-2xl font-semibold leading-snug text-mist-50 sm:text-[1.75rem]">
+                <p className="text-sm font-medium  text-mist-500">Next story</p>
+                <p className="mt-3 flex items-start justify-between gap-6 text-2xl font-[380] [font-stretch:112%] leading-snug text-mist-50 sm:text-[1.75rem]">
                   <span className="title-underline">{next.title}</span>
                   <ArrowRight
                     size={22}
@@ -200,7 +200,7 @@ function Story({ story }) {
 function Glance({ label, text, serif = false }) {
   return (
     <div className="bg-ink-900 p-6">
-      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">{label}</p>
+      <p className="text-sm font-medium  text-mist-500">{label}</p>
       <div className={`mt-3 leading-relaxed text-mist-200 ${serif ? "font-reading text-[1.0625rem] italic" : "text-[0.9375rem]"}`}>
         {text}
       </div>

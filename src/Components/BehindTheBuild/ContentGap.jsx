@@ -9,7 +9,7 @@ export default function ContentGap({ children, className = "" }) {
       role="note"
       className={`rounded-xl border border-dashed border-mist-500/50 bg-edge/[0.02] px-5 py-4 ${className}`}
     >
-      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-mist-400">
+      <p className="font-mono text-sm font-semibold text-mist-400">
         Content gap · dev only
       </p>
       <p className="mt-2 text-sm leading-relaxed text-mist-300">{children}</p>
