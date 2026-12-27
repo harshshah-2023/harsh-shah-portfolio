@@ -77,12 +77,12 @@ export default function TradeoffList({ items }) {
                 <div id={panelId} className="animate-riseIn pb-6 pl-8">
                   <dl className={`grid gap-5 ${t.cost ? "sm:grid-cols-2 sm:gap-8" : ""}`}>
                     <div>
-                      <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent-400">Why</dt>
+                      <dt className="text-sm font-semibold text-accent-400">Why</dt>
                       <dd className="mt-2 text-[0.9375rem] leading-relaxed text-mist-300">{t.why}</dd>
                     </div>
                     {t.cost && (
                       <div className="sm:border-l sm:border-edge/[0.08] sm:pl-8">
-                        <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-400">
+                        <dt className="text-sm font-semibold text-mist-400">
                           What it cost
                         </dt>
                         <dd className="mt-2 text-[0.9375rem] leading-relaxed text-mist-300">{t.cost}</dd>

@@ -6,7 +6,7 @@ import { SECURITY_HEADERS } from './tools/security-headers.js'
 /**
  * index.html helpers:
  * - fills %SITE_URL% (absolute og:image / og:url: crawlers ignore relative URLs);
- * - on build, preloads the Latin Inter file. It is referenced only from CSS,
+ * - on build, preloads the Latin Archivo file. It is referenced only from CSS,
  *   so without this the browser finds it after the stylesheet has downloaded
  *   and parsed. Its hashed name exists only in the bundle, hence a plugin.
  */
@@ -22,7 +22,7 @@ function htmlHead(siteUrl) {
       transformIndexHtml: {
         order: 'post',
         handler(html, ctx) {
-          const font = Object.keys(ctx.bundle ?? {}).find((f) => /inter-latin-wght-normal-[\w-]+\.woff2$/.test(f))
+          const font = Object.keys(ctx.bundle ?? {}).find((f) => /archivo-latin-wdth-normal-[\w-]+\.woff2$/.test(f))
           if (!font) return html
           return [{
             tag: 'link',

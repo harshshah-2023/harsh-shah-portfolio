@@ -100,8 +100,8 @@ test("frontmatter is escaped in every prerendered sink", async () => {
   for (const file of ["blog/evil.html", "blog.html"]) {
     const html = read(file);
     assertWellFormedPage(html);
-    // Template scripts only: hero preload, theme script, JSON-LD, "js" class script, module.
-    assert.equal(count(html, "<script"), 5, `${file}: no injected scripts`);
+    // Template scripts only: theme script, JSON-LD, "js" class script, module.
+    assert.equal(count(html, "<script"), 4, `${file}: no injected scripts`);
     assert.deepEqual(unsafeParts(html.split("<body>")[1]), [], `${file}: body is inert`);
   }
   const jsonLd = read("blog/evil.html").match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1];

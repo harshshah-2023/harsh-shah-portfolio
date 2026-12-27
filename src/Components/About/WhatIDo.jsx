@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Stretch from "../common/Stretch";
 
 /*
   "What I Do" as a bento of small working artifacts: each discipline is shown
@@ -39,26 +40,14 @@ function useReveal() {
   return [ref, state];
 }
 
-function Card({ title, caption, className = "", children, featured, badge }) {
+function Card({ title, caption, className = "", children, featured }) {
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border p-6 sm:p-7
-                  transition duration-300 ease-soft hover:-translate-y-0.5
-                  ${featured
-                    ? "border-accent-500/25 bg-ink-850 hover:border-accent-500/45 hover:shadow-glow"
-                    : "border-edge/[0.07] bg-ink-850/60 hover:border-edge/[0.14] hover:shadow-e3"} ${className}`}
+      className={`relative flex flex-col overflow-hidden rounded-lg p-6 text-mist-300 sm:p-7 ${featured ? "bg-ink-950" : "bg-ink-900/70"} ${className}`}
     >
-      {featured && (
-        <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-40 h-80 w-80 rounded-full bg-accent-500/15 blur-3xl" />
-      )}
-      {badge && (
-        <span className="relative mb-4 self-start sm:absolute sm:mb-0 sm:right-7 sm:top-7 rounded-full border border-accent-500/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-300">
-          {badge}
-        </span>
-      )}
-      <div className={`relative ${badge ? "sm:pr-36" : ""}`}>
-        <h3 className={`font-semibold text-mist-50 ${featured ? "text-2xl sm:text-3xl" : "text-lg"}`}>{title}</h3>
-        <p className={`mt-1 text-mist-500 ${featured ? "text-base" : "text-sm"}`}>{caption}</p>
+      <div>
+        <h3 className={`font-medium text-mist-50 ${featured ? "text-2xl sm:text-4xl" : "text-xl"}`}>{title}</h3>
+        <p className={`mt-1 text-mist-400 ${featured ? "text-lg" : "text-sm"}`}>{caption}</p>
       </div>
       <div className={`relative mt-6 flex flex-1 flex-col ${featured ? "justify-between gap-6" : "justify-end"}`}>{children}</div>
     </article>
@@ -106,7 +95,7 @@ function TestGrid() {
             style={{ "--d": `${(i % 16) * 35 + Math.floor(i / 16) * 60}ms`, "--o": SHADES[(i * 7 + (i >> 2)) % SHADES.length] }} />
         ))}
       </div>
-      <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist-500">
+      <p className="mt-4 text-[0.8125rem] text-mist-500">
         <span className="text-accent-400">✓</span> all checks passing
       </p>
     </div>
@@ -121,8 +110,8 @@ function ReleaseCurve() {
     <svg viewBox="-6 -4 256 80" className="w-full overflow-visible" role="img" aria-label="Usage rising across three releases">
       <defs>
         <linearGradient id="wid-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="rgb(70,135,145)" stopOpacity="0.28" />
-          <stop offset="1" stopColor="rgb(70,135,145)" stopOpacity="0" />
+          <stop offset="0" stopColor="rgb(var(--accent-500))" stopOpacity="0.28" />
+          <stop offset="1" stopColor="rgb(var(--accent-500))" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={`${d} L240 72 L0 72 Z`} fill="url(#wid-area)" className="wid-fade" />
@@ -160,7 +149,7 @@ function Pipeline() {
     <div>
       <div className="relative flex items-center justify-between">
         <span aria-hidden="true" className="absolute left-2 right-2 top-1/2 h-px -translate-y-1/2 bg-edge/[0.1]" />
-        <span aria-hidden="true" className="wid-pulse absolute left-2 top-1/2 h-[2px] w-16 -translate-y-1/2 rounded-full bg-gradient-to-r from-transparent via-accent-300 to-transparent shadow-[0_0_12px_rgba(93,164,177,0.8)]" />
+        <span aria-hidden="true" className="wid-pulse absolute left-2 top-1/2 h-[2px] w-16 -translate-y-1/2 rounded-full bg-gradient-to-r from-transparent via-accent-300 to-transparent" />
         {steps.map((s, i) => (
           <span key={s} className="relative z-10 flex flex-col items-center">
             <span className={`grid h-4 w-4 place-items-center rounded-full border-2 bg-ink-850
@@ -170,7 +159,7 @@ function Pipeline() {
           </span>
         ))}
       </div>
-      <div className="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-mist-500">
+      <div className="mt-3 flex justify-between text-[0.8125rem] text-mist-500">
         {steps.map((s, i) => (
           <span key={s} className={i === steps.length - 1 ? "text-accent-400" : ""}>{s}</span>
         ))}
@@ -189,19 +178,14 @@ function Pipeline() {
 export default function WhatIDo() {
   const [ref, state] = useReveal();
   return (
-    <section aria-labelledby="what-i-do" className="mt-32 px-6 md:px-16">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <h2 id="what-i-do" className="text-4xl sm:text-5xl font-bold text-mist-50">
-            What I <span className="text-accent-500">Do.</span>
-          </h2>
-          <p className="text-base sm:text-lg text-mist-400">
-            Agents first. <span className="text-mist-600">Everything else keeps them running.</span>
-          </p>
-        </div>
+    <section aria-labelledby="what-i-do" className="world-explore page-band bg-[var(--bg)]">
+      <div className="wrap">
+        <Stretch id="what-i-do" className="text-title mb-10 max-w-[16ch]">
+          Agents first. The rest keeps them running.
+        </Stretch>
 
         <div ref={ref} data-state={state} className="wid grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Card featured badge="Primary focus" title="Agentic AI Engineering" caption="Agents that plan, act and check their own work."
+          <Card featured title="Agentic AI Engineering" caption="Agents that plan, act and check their own work."
             className="md:col-span-2 lg:row-span-2">
             <AgentTrace />
             <ul aria-label="Toolkit" className="flex flex-wrap gap-2 font-mono text-[11px] text-mist-400">

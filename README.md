@@ -18,7 +18,7 @@ The site highlights my projects, technical expertise, and experience building **
 - JavaScript (ES6+)
 - Tailwind CSS (design tokens & responsive design)
 - React Router (client-side routing)
-- Framer Motion (animation)
+- three.js (home page journey, loaded after first paint)
 - EmailJS (contact form delivery)
 
 ### **Tooling & Quality**
@@ -29,7 +29,7 @@ The site highlights my projects, technical expertise, and experience building **
 ---
 
 ##  Features
-- Clean, minimal, and responsive UI
+- 3D home page drawn with 128 threads of light: an endless loop of the whole job, which then re-forms through Explore, Design, Develop, Test and Deploy, with one interaction per stage
 - Fast load times with Vite bundling and per-route chunks
 - Project showcase with real-world focus
 - Working contact form with validation and a mailto fallback
@@ -45,7 +45,7 @@ The site highlights my projects, technical expertise, and experience building **
 │   └── blog/                # one Markdown file per article
 ├── public/
 │   ├── blog/images/         # article covers and inline images
-│   ├── img/                 # home hero (stable URLs, preloaded from index.html)
+│   ├── img/                 # earlier home hero artwork (no longer used)
 │   ├── favicon.svg, apple-touch-icon.png
 │   ├── og-image.jpg         # 1200×630 link-preview card
 │   └── _redirects
@@ -53,13 +53,14 @@ The site highlights my projects, technical expertise, and experience building **
 │   └── blog/                # Vite plugin: Markdown -> HTML, prerender, sitemap, RSS
 ├── src/
 │   ├── assets/
+│   ├── journey/             # home page: stage copy, thread layouts, three.js scene, scroll glide
 │   ├── blog/                # post helpers, per-page <head> metadata
 │   ├── Components/
 │   │   ├── Blog/            # cards, TOC, reading progress, share, author bio
 │   │   ├── common/          # ScrollToTop, PageLoader, NotFound
-│   │   └── ProjectGallary/  # gallery, hero, modal, project data
+│   │   └── ProjectGallary/  # gallery, drawn artwork, dialog, project data
 │   ├── Pages/
-│   ├── lib/                 # contactService (EmailJS)
+│   ├── lib/                 # contactService (EmailJS), profile links
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css            # Tailwind layers + design primitives
@@ -163,27 +164,40 @@ Open Graph tags and structured data, plus `sitemap.xml`, `rss.xml` and
 Source artwork is committed pre-optimized as WebP, in a card variant (~800px)
 and a hero variant (~1600px). Add new artwork in both sizes and reference them
 from `src/Components/ProjectGallary/projects.js`; a project with `image: null`
-renders a branded gradient tile instead of a broken image.
+renders drawn artwork (`ThreadArt.jsx`) keyed by its category.
 
 ---
 
 ## 🎨 Design System
 
 Colour, type scale, spacing, elevation and motion are defined as tokens in
-`tailwind.config.js`, with shared surface primitives in `src/index.css`:
+`tailwind.config.js`, with shared component classes in `src/index.css`:
 
-- `ink-*` — cool-tinted background surfaces
-- `mist-*` — text ramp (all steps meet WCAG AA on every ink surface)
-- `accent-*` — brand accent, `accent-500` is `rgb(70,135,145)`
-- `edge` — hairlines and translucent fills (`border-edge/[0.08]`); white on dark, near-black on light
+- `ink-*`: surfaces; `mist-*`: text (WCAG AA on every ink surface);
+  `accent-*`: links and controls (lamp amber); `edge`: hairlines
+- `.world-explore`, `-develop`, `-deploy`
+  (`src/journey/journey.css`): fixed background/text pairs used as section
+  colours on the inner pages
+- `.display` / `<Stretch>`: headlines in wide Archivo that widen into place
+- `.btn-solid` / `.btn-line` / `.link-line`: controls that take the colours
+  of the section they sit on
 
-Colour tokens are CSS variables defined in `src/index.css`. Dark is the site
-default; the blog section sets `<html data-theme="light">` (its default) or
-`"dark"` via the navbar switch (`src/blog/theme.js`), which swaps the whole
-palette. Use the tokens rather than raw `white/…` or hex values so components
-follow the theme.
-- `shadow-e1`–`e4` — multi-layer elevation; `shadow-glow` for accent lifts
-- `.surface` / `.surface-interactive` / `.eyebrow` — shared component classes
+Colour tokens are CSS variables. The site is dark; `data-theme="light"` on any
+element swaps the palette inside it. The blog sets it
+on `<html>` via the navbar switch (`src/blog/theme.js`).
+
+### Home page scene
+
+- `stages.js`: copy, order and which side the object sits on
+- `glide.js`: finishes a scroll that stops between two stages
+- `layouts.js`: where every thread runs in each shape
+- `architecture.js`: the objects in the Design diagram, as outlines and solids
+- `scene.js`: rendering, morphing, dragging and the stage interactions. It
+  lowers resolution, then drops the glow, on slow devices, and stops when off screen
+- `land.js`: land mask for the globe, derived from Natural Earth 1:110m
+
+With `prefers-reduced-motion` the scene shows still states with no animation;
+without WebGL the stages remain as fully written sections.
 
 Prefer these over one-off arbitrary values so the system stays consistent.
 

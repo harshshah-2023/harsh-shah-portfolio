@@ -98,13 +98,13 @@ export default function BlogPost() {
           {primaryTag(post) && (
             <Link
               to={`/blog?tag=${tagSlug(primaryTag(post))}`}
-              className="mt-10 block w-fit text-xs font-medium uppercase tracking-[0.16em] text-accent-400 hover:text-accent-300"
+              className="mt-10 block w-fit text-sm font-medium  text-accent-400 hover:text-accent-300"
             >
               {primaryTag(post)}
             </Link>
           )}
 
-          <h1 className="mt-4 font-reading text-[2.375rem] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="mt-4 text-[2.375rem] font-[380] [font-stretch:112%] leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
             {post.title}
           </h1>
           {post.description && (
@@ -286,8 +286,8 @@ function AdjacentNav({ slug }) {
       to={postUrl(post.slug)}
       className={`group flex flex-col py-6 ${align === "right" ? "sm:items-end sm:text-right" : ""}`}
     >
-      <span className="text-xs font-medium uppercase tracking-[0.14em] text-mist-500">{label}</span>
-      <span className="mt-2 font-reading text-lg font-semibold leading-snug text-mist-50">
+      <span className="text-sm font-medium  text-mist-500">{label}</span>
+      <span className="mt-2 text-lg font-[380] [font-stretch:112%] leading-snug text-mist-50">
         <span className="title-underline">{post.title}</span>
       </span>
     </Link>
@@ -311,7 +311,7 @@ function RelatedArticles({ post }) {
   return (
     <section aria-labelledby="related-heading" className="mx-auto mt-24 max-w-6xl px-6 pb-28">
       <div className="mb-8 flex items-baseline justify-between gap-4 border-b-2 border-mist-50 pb-4">
-        <h2 id="related-heading" className="font-reading text-2xl font-semibold sm:text-3xl">
+        <h2 id="related-heading" className="text-2xl font-[380] [font-stretch:112%] sm:text-3xl">
           Keep reading
         </h2>
         <Link to="/blog" className="text-sm text-accent-400 hover:text-accent-300">
@@ -333,13 +333,13 @@ function ArticleNotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-ink-900 px-6 text-center">
       <p className="eyebrow mb-4">404</p>
-      <h1 className="font-reading text-4xl font-semibold sm:text-5xl">This article doesn&apos;t exist.</h1>
+      <h1 className="text-4xl font-[380] [font-stretch:112%] sm:text-5xl">This article doesn&apos;t exist.</h1>
       <p className="mt-6 max-w-measure-sm text-mist-400">
         It may have been renamed or unpublished. Every published article is listed on the blog.
       </p>
       <Link
         to="/blog"
-        className="mt-12 rounded-lg bg-accent-500 px-8 py-3 font-semibold text-ink-950 shadow-glow
+        className="mt-12 rounded-lg bg-accent-500 px-8 py-3 font-medium text-ink-950 shadow-glow
                    transition duration-200 ease-soft hover:-translate-y-0.5 hover:bg-accent-400 hover:shadow-glow-lg"
       >
         Browse the blog

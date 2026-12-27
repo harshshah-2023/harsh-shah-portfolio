@@ -67,7 +67,7 @@ export default function TableOfContents({ toc, variant = "sidebar", className = 
   if (variant === "inline") {
     return (
       <details className={`group border-y border-edge/[0.1] ${className}`}>
-        <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-xs font-medium uppercase tracking-[0.16em] text-mist-400 hover:text-mist-50 [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-sm font-semibold text-mist-400 hover:text-mist-50 [&::-webkit-details-marker]:hidden">
           On this page
           <ChevronDown size={16} aria-hidden="true" className="text-mist-500 transition-transform group-open:rotate-180" />
         </summary>
@@ -80,7 +80,7 @@ export default function TableOfContents({ toc, variant = "sidebar", className = 
 
   return (
     <nav aria-label="Table of contents" className={className}>
-      <p className="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-mist-500">On this page</p>
+      <p className="mb-4 text-sm font-semibold text-mist-500">On this page</p>
       <TocList toc={toc} active={active} />
     </nav>
   );

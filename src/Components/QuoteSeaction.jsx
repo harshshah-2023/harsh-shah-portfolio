@@ -1,21 +1,15 @@
-
-const QuoteSeaction = () => {
-    return (
-        <div className="bg-ink-850 border-y border-white/[0.06] flex items-center justify-center h-96 px-6">
-        <div className="text-center max-w-measure">
-          <p className="text-mist-200 italic text-lg md:text-xl font-light">
-            &ldquo;Great software isn&rsquo;t built with lines of code, it&rsquo;s built with lines of thought.
-            The way we think shapes what we create and what we create shapes the world.&rdquo;
-          </p>
-          <div className="my-8 flex justify-center">
-            <span className="inline-block w-8 h-px bg-accent-500"></span>
-          </div>
-          <p className="text-mist-400 font-medium text-xs uppercase tracking-[0.18em]">
-            Harsh Shah
-          </p>
-        </div>
-      </div>
-      );
+/** Pull quote (About page). */
+export default function QuoteSection() {
+  return (
+    <figure className="world-develop bg-[var(--bg)] py-[clamp(4rem,9vw,8rem)] text-[color:var(--fg)]">
+      <blockquote className="wrap">
+        <p className="max-w-[24ch] text-[clamp(1.75rem,4vw,3.75rem)] font-[330] leading-[1.1] tracking-[-0.03em] [font-stretch:112%] [text-wrap:balance]">
+          Great software isn&rsquo;t built with lines of code, it&rsquo;s built with lines of thought.
+        </p>
+        <p className="mt-6 max-w-[42ch] text-lead">
+          The way we think shapes what we create and what we create shapes the world.
+        </p>
+      </blockquote>
+    </figure>
+  );
 }
-
-export default QuoteSeaction

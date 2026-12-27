@@ -10,7 +10,7 @@ const monthLabel = (ym) =>
 export default function DecisionTimeline({ items, title = "How it got here" }) {
   return (
     <div>
-      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">{title}</p>
+      <p className="text-sm font-semibold text-mist-500">{title}</p>
       <ol className="relative mt-5 grid gap-5 md:grid-cols-[repeat(var(--n),minmax(0,1fr))] md:gap-4" style={{ "--n": items.length }}>
         <span aria-hidden="true" className="absolute bottom-2 left-[5px] top-2 w-px bg-edge/[0.1] md:bottom-auto md:left-0 md:right-0 md:top-[5px] md:h-px md:w-auto" />
         {items.map((item) => (

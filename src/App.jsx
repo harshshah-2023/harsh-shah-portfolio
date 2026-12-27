@@ -10,7 +10,8 @@ import { useApplyBlogTheme } from './blog/theme';
 
 // Home stays in the main bundle (it is the entry point for most visits).
 // Every other route is split into its own chunk so the first paint does not
-// pay for framer-motion, react-icons and the full project dataset.
+// pay for the full project dataset. Home itself loads three.js on demand,
+// after it has painted (src/journey/Journey.jsx).
 import Home from './Pages/Home';
 
 const Contact = lazy(() => import('./Pages/Contact'));

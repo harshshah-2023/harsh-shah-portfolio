@@ -3,35 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080C0F" />
-
-    <!-- Home LCP: start the hero image download while the HTML is still
-         parsing, instead of after the JS bundle has run. Home only, so other
-         routes don't pay for it. Must match the <img> in src/Pages/Home.jsx.
-         Editing this script changes its CSP hash (tools/security-headers.js). -->
-    <script>
-      (function () {
-        if (location.pathname !== "/") return;
-        var l = document.createElement("link");
-        l.rel = "preload";
-        l.as = "image";
-        l.setAttribute("imagesrcset", "/img/heroMain-800.webp 800w, /img/heroMain-1400.webp 1400w");
-        l.setAttribute("imagesizes", "(max-width: 1024px) 95vw, 45vw");
-        l.setAttribute("fetchpriority", "high");
-        document.head.appendChild(l);
-      })();
-    </script>
+    <meta name="theme-color" content="#110D0A" />
 
     <!-- Blog light/dark theme, applied before first paint so blog pages don't
-         flash dark. Mirrors src/blog/theme.js (key "blog-theme", default light). -->
+         flash the wrong one. Mirrors src/blog/theme.js (key "blog-theme", default dark). -->
     <script>
       (function () {
         var p = location.pathname.toLowerCase();
         if (p !== "/blog" && p.indexOf("/blog/") !== 0) return;
-        var t = "light";
+        var t = "dark";
         try { var s = localStorage.getItem("blog-theme"); if (s === "dark" || s === "light") t = s; } catch (e) {}
         document.documentElement.setAttribute("data-theme", t);
-        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "light" ? "#FBFBF9" : "#080C0F");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "light" ? "#F6F4F0" : "#110D0A");
       })();
     </script>
 

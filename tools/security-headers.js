@@ -12,16 +12,15 @@ import { pathToFileURL } from "node:url";
  * console but nothing is blocked. Switch the header name to
  * `Content-Security-Policy` only after a clean run (see SECURITY_AUDIT.md).
  *
- * The script hashes are the inline scripts in index.html (home hero preload;
- * blog theme, before first paint) and tools/blog/static-output.js (the "js" class on
+ * The script hashes are the inline script in index.html (blog theme, before
+ * first paint) and tools/blog/static-output.js (the "js" class on
  * prerendered pages). Editing either script changes its hash;
  * tests/build-output.test.js fails until these are updated. Hashes are of
  * the LF-normalised text, as browsers compute them (a Windows CRLF checkout
  * hashes differently on disk but not in the browser).
  */
 const INLINE_SCRIPT_HASHES = [
-  "'sha256-ivaK/vJujIEpZtoYme1TPkp8VVKWDHi1BAhwFLQ3/T4='", // index.html home hero preload
-  "'sha256-mCLIkIdJy2lOHYyhtVutZJz6PL6re9rowFn0m+W5GLw='", // index.html theme script
+  "'sha256-ErKJNnwghZpIZzagR//F/TQk8d/LNwT/imfKFfFBmG0='", // index.html theme script
   "'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='", // prerendered "js" class
 ];
 
@@ -57,8 +56,7 @@ export const SECURITY_HEADERS = {
  *
  * - /assets/* : Vite output with content-hashed names; a changed file is a new
  *   URL, so cache for a year and never revalidate.
- * - /img/*    : public images with versioned names (rename on change; see
- *   src/Pages/Home.jsx). Same treatment.
+ * - /img/*    : public images with versioned names (rename on change). Same treatment.
  * - /*        : everything else (HTML, sitemap, icons) revalidates, so a deploy
  *   is visible at once and HTML never points at deleted hashed assets.
  */

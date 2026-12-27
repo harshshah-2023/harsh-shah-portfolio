@@ -27,7 +27,7 @@ export default function BehindTheBuild() {
         <header>
           <p className="eyebrow">Harsh Shah · Engineering case studies</p>
 
-          <h1 className="mt-8 font-reading text-[3.25rem] font-semibold leading-[0.98] tracking-[-0.04em] sm:mt-10 sm:text-7xl lg:text-[6.5rem]">
+          <h1 className="mt-8 text-[3.25rem] font-[380] [font-stretch:112%] leading-[0.98] tracking-[-0.04em] sm:mt-10 sm:text-7xl lg:text-[6.5rem]">
             Behind the Build
           </h1>
 
@@ -45,7 +45,7 @@ export default function BehindTheBuild() {
 
         {/* ============ ANATOMY ============ */}
         <section aria-labelledby="anatomy-title" className="mt-14 border-y border-edge/[0.08] py-7 sm:mt-20">
-          <h2 id="anatomy-title" className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">
+          <h2 id="anatomy-title" className="text-sm font-medium  text-mist-500">
             Every story, the same seven questions
           </h2>
           <ol className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:grid-cols-7">
@@ -90,11 +90,11 @@ function StoryEntry({ story, index, featured }) {
         <div className="flex items-baseline gap-4 lg:col-span-2 lg:flex-col lg:gap-3">
           <span
             aria-hidden="true"
-            className="font-reading text-5xl font-semibold leading-none tracking-[-0.04em] text-mist-600 transition-colors group-hover:text-accent-400 lg:text-6xl"
+            className="text-5xl font-[380] [font-stretch:112%] leading-none tracking-[-0.04em] text-mist-600 transition-colors group-hover:text-accent-400 lg:text-6xl"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
-          <p className="text-xs font-medium uppercase leading-relaxed tracking-[0.14em] text-mist-500">
+          <p className="text-sm font-medium leading-relaxed  text-mist-500">
             {story.domain}
             <span className="block normal-case tracking-normal text-mist-600 tabular">{story.year}</span>
           </p>
@@ -102,7 +102,7 @@ function StoryEntry({ story, index, featured }) {
 
         <div className="lg:col-span-6">
           <h3
-            className={`font-reading font-semibold leading-[1.1] tracking-[-0.02em] ${
+            className={`font-[380] [font-stretch:112%] leading-[1.1] tracking-[-0.02em] ${
               featured ? "text-[2rem] sm:text-[2.75rem]" : "text-[1.75rem] sm:text-[2.125rem]"
             }`}
           >
@@ -121,14 +121,14 @@ function StoryEntry({ story, index, featured }) {
         <aside className="space-y-6 lg:col-span-4 lg:border-l lg:border-edge/[0.08] lg:pl-8">
           {story.call && (
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">The call</p>
+              <p className="text-sm font-medium  text-mist-500">The call</p>
               <p className="mt-2 font-reading text-[1.0625rem] italic leading-relaxed text-mist-200">{story.call}</p>
             </div>
           )}
           {story.headline && (
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">Outcome</p>
-              <p className={`mt-2 font-semibold tracking-[-0.02em] text-mist-50 tabular ${featured ? "text-3xl" : "text-2xl"}`}>
+              <p className="text-sm font-medium  text-mist-500">Outcome</p>
+              <p className={`mt-2 font-medium tracking-[-0.02em] text-mist-50 tabular ${featured ? "text-3xl" : "text-2xl"}`}>
                 {story.headline.value}
               </p>
               <p className="mt-1 text-sm text-mist-500">{story.headline.label}</p>
@@ -142,8 +142,8 @@ function StoryEntry({ story, index, featured }) {
 
 function Drafts() {
   return (
-    <section aria-labelledby="drafts-title" className="mt-14 rounded-2xl border border-dashed border-mist-500/50 p-6 sm:p-8">
-      <h2 id="drafts-title" className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-mist-400">
+    <section aria-labelledby="drafts-title" className="mt-14 rounded-lg border border-dashed border-mist-500/50 p-6 sm:p-8">
+      <h2 id="drafts-title" className="font-mono text-sm font-medium  text-mist-400">
         Drafts · visible on the dev server only
       </h2>
       <ul className="mt-5 divide-y divide-edge/[0.06]">
@@ -163,8 +163,8 @@ function Drafts() {
 function ClosingLink({ to, kicker, title }) {
   return (
     <Link to={to} className="group block rounded-lg">
-      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-mist-500">{kicker}</p>
-      <p className="mt-2 inline-flex items-center gap-2 text-lg font-semibold text-mist-50 group-hover:text-accent-300">
+      <p className="text-sm font-medium  text-mist-500">{kicker}</p>
+      <p className="mt-2 inline-flex items-center gap-2 text-lg font-medium text-mist-50 group-hover:text-accent-300">
         {title}
         <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-200 ease-soft group-hover:translate-x-1" />
       </p>

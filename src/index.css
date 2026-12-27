@@ -1,3 +1,5 @@
+@import "./journey/journey.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,76 +7,76 @@
 /* ============================================================
    COLOUR TOKENS
    RGB channels consumed by tailwind.config.js (`rgb(var(--x) / a)`).
-   Dark is the site default. The blog section sets
-   <html data-theme="light"> (the default there) or "dark" via its
-   switch; see src/blog/theme.js and the inline script in index.html.
+   Dark is the site default. The blog's switch sets data-theme="light"
+   on <html> (src/blog/theme.js) for a paper reading theme.
+   Text pairs meet WCAG AA: mist-500 >= 4.5:1 on every ink surface.
 ============================================================ */
 :root {
-  --ink-950: 5 8 10;
-  --ink-900: 8 12 15;
-  --ink-850: 11 17 21;
-  --ink-800: 16 26 31;
-  --ink-750: 21 32 38;
-  --ink-700: 27 40 47;
+  --ink-950: 11 9 8;
+  --ink-900: 17 13 10;
+  --ink-850: 25 19 15;
+  --ink-800: 34 26 20;
+  --ink-750: 44 34 26;
+  --ink-700: 60 47 37;
 
-  --mist-50: 245 248 249;
-  --mist-100: 232 238 240;
-  --mist-200: 211 221 225;
-  --mist-300: 177 192 198;
-  --mist-400: 152 168 175;
-  --mist-500: 128 143 150;
-  --mist-600: 113 127 133;
+  --mist-50: 246 236 223;
+  --mist-100: 236 226 213;
+  --mist-200: 222 211 198;
+  --mist-300: 201 189 176;
+  --mist-400: 182 169 155;
+  --mist-500: 163 150 137;
+  --mist-600: 148 135 122;
 
-  --accent-200: 169 215 223;
-  --accent-300: 128 193 204;
-  --accent-400: 93 164 177;
-  --accent-500: 70 135 145;
-  --accent-600: 58 113 123;
-  --accent-700: 45 89 97;
+  --accent-200: 255 226 197;
+  --accent-300: 255 209 163;
+  --accent-400: 255 190 128;
+  --accent-500: 255 176 102;
+  --accent-600: 232 148 72;
+  --accent-700: 190 114 48;
 
-  --edge: 255 255 255;
+  --edge: 255 236 214;
   --shadow-k: 1;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
   color-scheme: dark;
 }
 
-/* Light reading theme. Every pair used for text meets WCAG AA:
-   mist-500 >= 4.8:1 and accent-400 >= 5.5:1 on all ink surfaces. */
-:root[data-theme="light"] {
+[data-theme="light"] {
   --ink-950: 255 255 255;
-  --ink-900: 251 251 249;
-  --ink-850: 243 244 242;
+  --ink-900: 246 244 240;
+  --ink-850: 236 232 226;
   --ink-800: 255 255 255;
-  --ink-750: 234 238 238;
-  --ink-700: 220 226 228;
+  --ink-750: 226 221 213;
+  --ink-700: 210 203 193;
 
-  --mist-50: 15 21 24;
-  --mist-100: 24 33 38;
-  --mist-200: 34 45 51;
-  --mist-300: 49 62 69;
-  --mist-400: 71 85 92;
-  --mist-500: 90 105 112;
-  --mist-600: 102 116 122;
+  --mist-50: 26 20 15;
+  --mist-100: 36 29 23;
+  --mist-200: 47 39 32;
+  --mist-300: 62 53 45;
+  --mist-400: 78 68 59;
+  --mist-500: 92 82 73;
+  --mist-600: 100 90 80;
 
-  --accent-200: 30 74 82;
-  --accent-300: 36 88 96;
-  --accent-400: 44 102 112;
-  --accent-500: 58 127 138;
-  --accent-600: 51 111 121;
-  --accent-700: 42 92 100;
+  --accent-200: 84 44 10;
+  --accent-300: 107 56 14;
+  --accent-400: 138 72 18;
+  --accent-500: 154 82 22;
+  --accent-600: 132 70 18;
+  --accent-700: 104 54 14;
 
-  --edge: 15 23 28;
-  --shadow-k: 0.4;
+  --edge: 26 20 15;
+  --shadow-k: 0.35;
   color-scheme: light;
 }
 
 /* ============================================================
    BASE TYPOGRAPHY & SURFACE
-   Deep, slightly cool ground; text sits at a softer white so the
-   contrast is rich rather than harsh.
+   One family, Archivo, does the interface and the display type; the
+   difference is its width axis (see .display).
 ============================================================ */
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-color: rgb(var(--mist-600)) transparent;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -117,8 +119,8 @@
 }
 
 ::selection {
-  background: rgba(70, 135, 145, 0.4);
-  color: theme("colors.mist.50");
+  background: #ffb066;
+  color: #110d0a;
 }
 
 /* ============================================================
@@ -160,7 +162,7 @@ a {
   scrollbar-width: none; /* Firefox */
 }
 
-/* Modal scrollbar, tuned to the accent rather than the old red. */
+/* Modal scrollbar */
 .modal-scroll::-webkit-scrollbar {
   width: 8px;
 }
@@ -175,7 +177,7 @@ a {
 }
 
 .modal-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(70, 135, 145, 0.55);
+  background: rgb(var(--edge) / 0.3);
 }
 
 /* ============================================================
@@ -184,21 +186,129 @@ a {
    hover lift stay identical everywhere they appear.
 ============================================================ */
 @layer components {
+  .wrap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .page-band { padding-block: clamp(5rem, 11vw, 10rem); }
+  .page-top { padding-top: clamp(7rem, 15vh, 10rem); }
+
+  /* Display type: Archivo wide but light, drawn at the weight of the threads. */
+  .display {
+    font-stretch: 116%;
+    font-weight: 330;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .display[data-stretch="idle"] { font-stretch: 62%; }
+  .display[data-stretch="in"] { animation: stretch-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  .text-page { font-size: clamp(2.75rem, 8.4vw, 8.5rem); line-height: 0.99; }
+  .text-title { font-size: clamp(2rem, 4.6vw, 4.5rem); }
+  .text-lead { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.42; letter-spacing: -0.008em; text-wrap: pretty; }
+
   .surface {
-    @apply rounded-2xl border border-edge/[0.07] bg-edge/[0.03] shadow-e2;
+    @apply rounded-lg border border-edge/[0.12] bg-ink-950;
   }
 
-  /* 2px lift + accent hairline + ambient glow, at the shared 180ms. */
-  .surface-interactive {
-    @apply surface transition duration-200 ease-soft
-           hover:-translate-y-0.5 hover:border-accent-500/40 hover:bg-edge/[0.05]
-           hover:shadow-e3;
-  }
-
-  /* Small uppercase label that introduces a section. */
+  /* Plain label that introduces a section. */
   .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.18em] text-accent-400;
+    @apply text-sm font-semibold text-accent-400;
   }
+
+  /* Buttons take the colours of whatever stage or page they sit on. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--fg, rgb(var(--mist-50))) 45%, transparent);
+    border-radius: 999px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .btn svg { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn:hover svg.lucide-arrow-down { transform: translateY(4px); }
+  .btn:active { transform: translateY(2px); }
+  .btn-solid { background: var(--fg, rgb(var(--mist-50))); color: var(--bg, rgb(var(--ink-900))); }
+  .btn-solid:hover { background: #ffc48a; color: #110d0a; }
+  .btn-line:hover { background: var(--fg, rgb(var(--mist-50))); color: var(--bg, rgb(var(--ink-900))); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Inline link: the rule thickens instead of the text changing colour. */
+  .link-line {
+    font-weight: 500;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+    padding-bottom: 2px;
+    transition: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-line:hover { background-size: 100% 2px; }
+}
+
+@keyframes stretch-in {
+  from { font-stretch: 62%; }
+  to { font-stretch: 116%; }
+}
+
+/* ============================================================
+   SITE NAV
+   Clear over the home journey (data-nav-tone, set by Journey.jsx);
+   solid elsewhere.
+============================================================ */
+.site-nav {
+  color: rgb(var(--mist-50));
+  background: rgb(var(--ink-900) / 0.92);
+  backdrop-filter: blur(10px);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-nav-away] .site-nav:not(:focus-within) { transform: translateY(-100%); }
+[data-nav-tone="clear"] .site-nav { background: transparent; backdrop-filter: none; }
+
+.nav-link {
+  position: relative;
+  padding-block: 0.625rem;
+  font-weight: 420;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.375rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+
+/* ============================================================
+   HOME: SELECTED WORK
+============================================================ */
+.work-grid {
+  display: grid;
+  gap: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+.work-image { overflow: hidden; border-radius: 8px; background: rgb(var(--ink-750)); aspect-ratio: 16 / 10; }
+.work-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+.work-item:hover .work-image img { transform: scale(1.035); }
+.work-text { display: grid; gap: 0.75rem; align-content: start; margin-top: 1.25rem; }
+.work-text h3 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); font-weight: 400; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1.05; }
+.work-text > p:first-of-type { max-width: 34ch; font-size: 1.125rem; line-height: 1.45; }
+
+@media (min-width: 768px) {
+  .work-grid { grid-template-columns: repeat(12, 1fr); }
+  .work-item:nth-child(1) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .work-item:nth-child(1) .work-image { grid-column: 1 / 10; aspect-ratio: 16 / 9; }
+  .work-item:nth-child(1) .work-text { grid-column: 10 / -1; align-content: end; margin: 0; }
+  .work-item:nth-child(2) { grid-column: 1 / 7; }
+  .work-item:nth-child(3) { grid-column: 7 / -1; }
 }
 
 /* ============================================================
@@ -485,7 +595,7 @@ a {
   overflow: hidden;
   border-radius: 0.875rem;
   border: 1px solid rgb(var(--edge) / 0.08);
-  background: var(--code-bg, #070b0d);
+  background: var(--code-bg, #0b0908);
   box-shadow: theme("boxShadow.e2");
 }
 
@@ -541,7 +651,7 @@ a {
 /* Syntax colours (highlight.js classes), tuned to the ink/accent palette. */
 .article-body .hljs-comment,
 .article-body .hljs-quote {
-  color: #6b7a80;
+  color: #8d8177;
   font-style: italic;
 }
 
@@ -737,3 +847,92 @@ a {
   .wid-caret, .wid-pulse { animation: none; }
   .wid-pulse { display: none; }
 }
+
+/* ============================================================
+   PROJECTS
+============================================================ */
+.project-list {
+  display: grid;
+  gap: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2.5rem, 6vw, 6rem);
+}
+.project { position: relative; }
+.project .work-image > * { transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+.project:hover .work-image > * { transform: scale(1.035); }
+.project h2 { font-size: clamp(1.75rem, 3vw, 3rem); line-height: 1; }
+.project h2.project-long { font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.08; }
+.project-open {
+  display: flex;
+  width: 100%;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: -0.03em;
+  transition: font-stretch 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-open::after { content: ""; position: absolute; inset: 0; }
+.project-open:focus-visible { outline: none; }
+.project-open:focus-visible::after { outline: 3px solid rgb(var(--accent-500)); outline-offset: 6px; border-radius: 8px; }
+.project:hover .project-open { font-stretch: 116%; }
+.project-plus { flex: none; width: 0.9em; height: 0.9em; transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.project:hover .project-plus { transform: rotate(90deg); }
+
+@media (min-width: 768px) {
+  .project-list { grid-template-columns: repeat(12, 1fr); }
+  .project { grid-column: span 6; }
+  /* Pairs shift their split, so the page isn't one repeated card. */
+  .project:nth-child(4n + 1), .project:nth-child(4n + 4) { grid-column: span 7; }
+  .project:nth-child(4n + 2), .project:nth-child(4n + 3) { grid-column: span 5; }
+  .project .work-image { aspect-ratio: auto; height: clamp(15rem, 31vw, 30rem); }
+}
+
+.project-dialog {
+  width: min(72rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: rgb(var(--ink-850));
+  color: rgb(var(--mist-300));
+}
+.project-dialog[open] { animation: dialog-in 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.project-dialog::backdrop { background: rgb(8 6 5 / 0.8); }
+.project-close {
+  position: sticky;
+  z-index: 2;
+  top: 0.75rem;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0.75rem 0.75rem -3.5rem 0;
+  border-radius: 999px;
+  background: #ffb066;
+  color: #110d0a;
+}
+@keyframes dialog-in { from { transform: translateY(3rem); opacity: 0; } }
+
+/* ============================================================
+   CONTACT
+============================================================ */
+/* The form is a page surface sitting on a coloured stage. */
+.contact-form { --bg: rgb(var(--ink-850)); --fg: rgb(var(--mist-50)); }
+.field {
+  width: 100%;
+  margin-top: 0.375rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid rgb(var(--mist-600));
+  border-radius: 6px;
+  background: rgb(var(--ink-950));
+  color: rgb(var(--mist-50));
+  transition: border-color 160ms, box-shadow 160ms;
+}
+.field:hover { border-color: rgb(var(--mist-50)); }
+.field:focus { outline: none; border-color: rgb(var(--accent-500)); box-shadow: 0 0 0 4px rgb(var(--accent-500) / 0.18); }
+.field-error { border-color: #ff8a73; }
